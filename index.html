@@ -3,511 +3,563 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ajay Therala - Portfolio</title>
+    <title>Ajay Therala | AI Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#6366F1', // Indigo 500
+                        secondary: '#A855F7', // Purple 500
+                        dark: '#0B0F19',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #111827; /* Dark Blue-Gray */
-            color: #E5E7EB; /* Light Gray */
+            background-color: #050505;
+            color: #E5E7EB;
+            overflow-x: hidden;
         }
-        /* Custom scrollbar for a more modern look */
-        ::-webkit-scrollbar {
-            width: 8px;
+
+        /* Ambient Background Glow */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08), transparent 25%);
+            z-index: -1;
+            pointer-events: none;
         }
-        ::-webkit-scrollbar-track {
-            background: #1F2937;
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #4F46E5; /* Indigo */
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #6366F1;
-        }
-        /* Style for the active navigation link */
-        .nav-link.active {
-            color: #6366F1;
-            transform: scale(1.1);
-        }
-        .nav-link {
+
+        .glass-card {
+            background: rgba(31, 41, 55, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
             transition: all 0.3s ease;
         }
-        /* Animation for sections fading in on scroll */
-        .fade-in-section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+
+        .glass-card:hover {
+            background: rgba(31, 41, 55, 0.6);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.3);
         }
-        .fade-in-section.is-visible {
-            opacity: 1;
-            transform: translateY(0);
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
         }
-        /* Typing effect cursor */
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #4F46E5, #A855F7);
+            border-radius: 10px;
+        }
+
+        /* Typing Cursor */
         .typing-cursor {
             display: inline-block;
             width: 2px;
-            height: 1.2em;
-            background-color: #6366F1;
-            animation: blink 0.7s infinite;
+            height: 1em;
+            background-color: #818cf8;
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
         }
-        @keyframes blink {
-            50% { opacity: 0; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Timeline Connector */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: linear-gradient(to bottom, #4F46E5, rgba(79, 70, 229, 0.1));
+        }
+
+        .nav-link.active {
+            color: #fff;
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+            border-left: 3px solid #6366F1;
+            padding-left: 1rem;
+        }
+        
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
     </style>
 </head>
-<body class="flex">
+<body class="flex flex-col lg:flex-row min-h-screen">
 
-    <!-- Sticky Navigation Sidebar -->
-    <nav class="hidden lg:block w-1/5 h-screen sticky top-0 p-8 flex flex-col justify-center space-y-4 bg-gray-900/50 backdrop-blur-sm border-r border-gray-700">
-        <div class="text-center mb-8">
-            <img src="src/Ajay_Therala_Professional_Photo.JPEG" alt="Profile Photo" class="w-28 h-28 rounded-full mx-auto mb-4 border-4 border-gray-700 shadow-lg">
-            <h1 class="text-2xl font-bold text-white">Ajay Therala</h1>
-            <p id="typing-text" class="text-indigo-400 h-6"></p>
+    <div class="ambient-glow"></div>
+    
+    <nav class="hidden lg:flex w-72 h-screen sticky top-0 flex-col justify-between glass-panel border-r-0 z-50 py-10 px-6">
+        <div class="text-center">
+            <div class="relative w-32 h-32 mx-auto mb-6 group">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-full blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+                <img src="src/Ajay_Therala_Professional_Photo.JPEG" alt="Ajay Therala" class="relative w-full h-full rounded-full object-cover border-2 border-white/10 shadow-2xl">
+            </div>
+            <h1 class="text-3xl font-bold text-white mb-2 tracking-tight">Ajay Therala</h1>
+            <div class="h-6 text-indigo-400 font-mono text-sm" id="typing-text"></div>
         </div>
-        <div class="pt-8 space-y-4"></div>
-            <a href="#about" class="block nav-link text-gray-400 hover:text-indigo-400 font-medium text-lg">About</a>
-            <a href="#education" class="block nav-link text-gray-400 hover:text-indigo-400 font-medium text-lg">Education</a>
-            <a href="#skills" class="block nav-link text-gray-400 hover:text-indigo-400 font-medium text-lg">Skills</a>
-            <a href="#experience" class="block nav-link text-gray-400 hover:text-indigo-400 font-medium text-lg">Experience</a>
-            <a href="#projects" class="block nav-link text-gray-400 hover:text-indigo-400 font-medium text-lg">Projects</a>
-            <a href="#publications" class="block nav-link text-gray-400 hover:text-indigo-400 font-medium text-lg">Publications</a>
+
+        <div class="space-y-1 w-full">
+            <a href="#about" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">About</a>
+            <a href="#education" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Education</a>
+            <a href="#skills" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Skills</a>
+            <a href="#experience" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Experience</a>
+            <a href="#projects" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Projects</a>
+            <a href="#publications" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Publications</a>
         </div>
-        <div class="pt-8 space-y-4">
-             <a href="#contact" class="block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">Contact Me</a>
-            <a href="src/Ajay Therala's Resume.pdf" download class="block w-full text-center bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300">Download CV</a>
+
+        <div class="space-y-3">
+            <div class="flex justify-center space-x-4 mb-4">
+                <a href="https://linkedin.com/in/ajay-therala7/" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                <a href="https://github.com/Ajaytherala" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i></a>
+                <a href="mailto:atherala@asu.edu" class="text-gray-400 hover:text-white transition-colors"><i class="fas fa-envelope text-xl"></i></a>
+            </div>
+            <a href="src/Ajay Therala's Resume.pdf" download class="block w-full text-center bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white font-bold py-3 rounded-lg shadow-lg shadow-indigo-500/20 transition-all transform hover:-translate-y-0.5">
+                <i class="fas fa-download mr-2"></i> Resume
+            </a>
         </div>
     </nav>
 
-    <!-- Mobile Header -->
-    <header class="lg:hidden fixed top-0 left-0 right-0 bg-gray-900/80 backdrop-blur-sm z-50 shadow-md">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <h1 class="text-xl font-bold text-white">Ajay Therala</h1>
-            <button id="mobile-menu-button" class="text-white focus:outline-none">
+    <header class="lg:hidden fixed top-0 w-full glass-panel z-50 border-b border-white/5">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-white tracking-tight">AT.</h1>
+            <button id="mobile-menu-button" class="text-gray-300 focus:outline-none">
                 <i class="fas fa-bars text-2xl"></i>
             </button>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden px-4 pt-2 pb-4 space-y-2">
-            <a href="#about" class="block nav-link text-gray-300 hover:text-indigo-400">About</a>
-            <a href="#education" class="block nav-link text-gray-300 hover:text-indigo-400">Education</a>
-            <a href="#skills" class="block nav-link text-gray-300 hover:text-indigo-400">Skills</a>
-            <a href="#experience" class="block nav-link text-gray-300 hover:text-indigo-400">Experience</a>
-            <a href="#projects" class="block nav-link text-gray-300 hover:text-indigo-400">Projects</a>
-            <a href="#publications" class="block nav-link text-gray-300 hover:text-indigo-400">Publications</a>
-            <a href="#contact" class="block nav-link text-gray-300 hover:text-indigo-400">Contact</a>
-            <a href="resume.pdf" download class="block mt-2 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">Download CV</a>
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full glass-panel border-b border-white/5 py-4 px-6 flex flex-col space-y-4 shadow-2xl">
+            <a href="#about" class="text-gray-300 hover:text-primary">About</a>
+            <a href="#education" class="text-gray-300 hover:text-primary">Education</a>
+            <a href="#skills" class="text-gray-300 hover:text-primary">Skills</a>
+            <a href="#experience" class="text-gray-300 hover:text-primary">Experience</a>
+            <a href="#projects" class="text-gray-300 hover:text-primary">Projects</a>
+            <a href="#contact" class="text-gray-300 hover:text-primary">Contact</a>
+            <a href="src/Ajay Therala's Resume.pdf" download class="text-primary font-semibold">Download CV</a>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="w-full lg:w-4/5 p-8 md:p-12 lg:p-16">
+    <main class="flex-1 lg:h-screen lg:overflow-y-auto w-full scroll-smooth">
         
-        <!-- About Section -->
-        <section id="about" class="min-h-screen flex items-center fade-in-section">
-            <div>
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">About Me</h2>
-                <p class="text-lg md:text-xl text-gray-300 mb-6 max-w-3xl">
-                    Innovative AI Engineer and Software Developer with expertise in Generative AI, scalable data pipelines, and end-to-end ML solutions. Passionate about building intelligent systems, optimizing performance, and solving complex problems at scale. Experienced in research, software development, and deploying AI-driven applications in real-world scenarios.
+        <section id="about" class="min-h-screen flex items-center justify-center p-8 lg:p-20 relative overflow-hidden">
+            <div class="absolute top-20 right-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
+            <div class="absolute bottom-20 left-20 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
+
+            <div class="max-w-4xl z-10 animate-fade-in-up">
+                <p class="text-indigo-400 font-mono mb-4 tracking-wider">Hello, I am</p>
+                <h2 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                    Ajay <span class="text-gradient">Therala</span>
+                </h2>
+                <h3 class="text-2xl md:text-3xl text-gray-300 mb-8 font-light">
+                    Building the future with <span class="text-white font-semibold">Generative AI</span> & <span class="text-white font-semibold">Data Engineering</span>.
+                </h3>
+                <p class="text-lg text-gray-400 mb-10 leading-relaxed max-w-2xl">
+                    Innovative AI Engineer and Software Developer with expertise in scalable pipelines and end-to-end ML solutions. Passionate about building intelligent systems that optimize performance and solve complex problems at scale.
                 </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="px-8 py-3 bg-white text-black font-bold rounded hover:bg-gray-200 transition-colors">View Work</a>
+                    <a href="#contact" class="px-8 py-3 border border-white/20 text-white font-bold rounded hover:bg-white/5 transition-colors">Contact Me</a>
+                </div>
             </div>
         </section>
 
-        <!-- Education Section -->
-        <section id="education" class="min-h-screen flex items-center fade-in-section">
-            <div>
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">Education</h2>
-                <div class="space-y-8 border-l-2 border-indigo-500 pl-8">
-                    <div class="relative">
-                        <div class="absolute -left-[42px] top-1.5 w-4 h-4 bg-indigo-500 rounded-full"></div>
-                        <h3 class="text-2xl font-semibold text-white">Master of Science in Computer Science</h3>
-                        <p class="text-indigo-400">Arizona State University, Tempe, United States. | 2023 - 2025</p>
-                        <p class="text-gray-400 mt-2">G.P.A - 3.93/4.0.</p>
+        <section id="education" class="py-20 px-8 lg:px-20">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center">
+                <span class="text-gradient mr-3">01.</span> Education
+                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
+            </h2>
+            <div class="relative timeline-line space-y-12 pl-2">
+                <div class="relative pl-12 group">
+                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
+                    <div class="glass-card p-8 rounded-xl">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                            <h3 class="text-2xl font-semibold text-white">Master of Science in Computer Science</h3>
+                            <span class="text-indigo-400 font-mono text-sm bg-indigo-500/10 px-3 py-1 rounded-full mt-2 md:mt-0">2023 - 2025</span>
+                        </div>
+                        <p class="text-gray-300 text-lg mb-2">Arizona State University, Tempe</p>
+                        <p class="text-gray-500 font-mono text-sm">GPA: 3.93 / 4.0</p>
                     </div>
-                    <div class="relative">
-                        <div class="absolute -left-[42px] top-1.5 w-4 h-4 bg-indigo-500 rounded-full"></div>
-                        <h3 class="text-2xl font-semibold text-white">Bachelor of Technology in Information Technology</h3>
-                        <p class="text-indigo-400">Jawaharlal Nehru Technological University, Hyderabad, India. | 2016 - 2020</p>
-                        <p class="text-gray-400 mt-2">G.P.A - 9.21/10.0.</p>
+                </div>
+                <div class="relative pl-12 group">
+                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
+                    <div class="glass-card p-8 rounded-xl">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                            <h3 class="text-2xl font-semibold text-white">Bachelor of Technology in Information Technology</h3>
+                            <span class="text-indigo-400 font-mono text-sm bg-indigo-500/10 px-3 py-1 rounded-full mt-2 md:mt-0">2017 - 2021</span>
+                        </div>
+                        <p class="text-gray-300 text-lg mb-2">JNTU, Hyderabad, India</p>
+                        <p class="text-gray-500 font-mono text-sm">GPA: 9.21 / 10.0</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="min-h-screen flex items-center fade-in-section">
-            <div>
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">Skills</h2>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                    <!-- Skill Item -->
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fab fa-python text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">Python</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fab fa-js-square text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">JavaScript</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fab fa-cogs text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">PySpark</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-database text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">SQL/NoSQL</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fab fa-docker text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">Docker</p>
-                    </div>
-                     <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fab fa-aws text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">AWS</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fab fa-git-alt text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">Git</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-database text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">Spark SQL</p>
-                    </div>
-                    
-                    <!-- Tensorflow -->
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-brain text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">TensorFlow</p>
-                    </div>
-                    
-                    <!-- PyTorch -->
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-robot text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">PyTorch</p>
-                    </div>
-                    
-                    <!-- Scikit-learn -->
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-chart-line text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">Scikit-learn</p>
-                    </div>
-                    
-                    <!-- Vector Databases -->
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-layer-group text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">Vector DBs</p>
-                    </div>
-                    
-                    <!-- Terraform -->
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-server text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">Terraform</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-project-diagram text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">LangChain</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-stream text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold">LangGraph</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                        <i class="fas fa-brain text-5xl text-indigo-400 mb-2"></i>
-                        <p class="font-semibold text-white">Agentic AI</p>
-                    </div>
-
+        <section id="skills" class="py-20 px-8 lg:px-20 bg-black/20">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center">
+                <span class="text-gradient mr-3">02.</span> Technical Arsenal
+                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fab fa-python text-4xl text-gray-400 group-hover:text-yellow-400 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">Python</span>
                 </div>
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fab fa-aws text-4xl text-gray-400 group-hover:text-orange-400 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">AWS</span>
+                </div>
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fas fa-brain text-4xl text-gray-400 group-hover:text-pink-500 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">TensorFlow</span>
+                </div>
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fas fa-database text-4xl text-gray-400 group-hover:text-blue-400 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">SQL/NoSQL</span>
+                </div>
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fab fa-docker text-4xl text-gray-400 group-hover:text-blue-500 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">Docker</span>
+                </div>
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fas fa-network-wired text-4xl text-gray-400 group-hover:text-green-400 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">LangChain</span>
+                </div>
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fas fa-bolt text-4xl text-gray-400 group-hover:text-yellow-500 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">PySpark</span>
+                </div>
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fab fa-git-alt text-4xl text-gray-400 group-hover:text-red-500 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">Git</span>
+                </div>
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fas fa-fire text-4xl text-gray-400 group-hover:text-orange-500 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">PyTorch</span>
+                </div>
+
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fas fa-layer-group text-4xl text-gray-400 group-hover:text-pink-500 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">Vector Databases</span>
+                </div>
+
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fas fa-diagram-project text-4xl text-gray-400 group-hover:text-orange-400 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">LangGraph</span>
+                </div>
+
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fas fa-people-group text-4xl text-gray-400 group-hover:text-red-400 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">CrewAI</span>
+                </div>
+
+                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
+                    <i class="fas fa-magnifying-glass-chart text-4xl text-gray-400 group-hover:text-green-400 transition-colors"></i>
+                    <span class="text-sm font-medium text-gray-300">RAG Pipelines</span>
+</div>
             </div>
         </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="min-h-screen flex items-center fade-in-section">
-            <div>
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">Experience</h2>
-                <div class="space-y-12">
-                    <!-- Experience Item -->
-                    <div class="bg-gray-800/50 p-6 rounded-lg shadow-lg hover:shadow-indigo-500/30 transition-shadow duration-300">
-                        <div class="flex justify-between items-start">
+        <section id="experience" class="py-20 px-8 lg:px-20">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center">
+                <span class="text-gradient mr-3">03.</span> Experience
+                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
+            </h2>
+            <div class="relative timeline-line space-y-12 pl-2">
+                
+                <div class="relative pl-12 group">
+                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
+                    <div class="glass-card p-8 rounded-xl">
+                        <div class="flex flex-col sm:flex-row justify-between mb-4">
                             <div>
-                                <h3 class="text-2xl font-semibold text-white">AI Data Engineer</h3>
+                                <h3 class="text-xl font-bold text-white">AI Data Engineer</h3>
                                 <p class="text-indigo-400">Dexian LLC</p>
                             </div>
-                            <span class="text-gray-400">May 2025 - Present</span>
+                            <span class="text-sm text-gray-400 font-mono mt-2 sm:mt-0">May 2025 - Present</span>
                         </div>
-                        <ul class="list-disc list-outside mt-4 text-gray-300 space-y-2">
-                            <li>Designed & implemented conversation   truncation logic to efficiently manage context length, preventing context length errors and ensuring reliable LLM performance.</li>
-                            <li>Spearheaded the end-to-end design and development of a universal URL processing API with integrated caching, expanding platform capabilities from handling specific domain to any web URL.</li>
-                            <li>Deployed a scalable ingestion API to onboard 25,000+ Canvas courses into OpenSearch for RAG pipelines, establishing role-based access control (RBAC) by provisioning professors as owners and students as viewers.</li>
+                        <ul class="list-disc list-outside ml-4 text-gray-400 space-y-2 text-sm md:text-base">
+                            <li>Designed conversation truncation logic to efficiently manage context length, ensuring reliable LLM performance.</li>
+                            <li>Spearheaded development of a universal URL processing API with integrated caching.</li>
+                            <li>Deployed scalable ingestion API for 25,000+ Canvas courses into OpenSearch with RBAC implementation.</li>
                         </ul>
                     </div>
-                    <!-- Experience Item -->
-                    <div class="bg-gray-800/50 p-6 rounded-lg shadow-lg hover:shadow-indigo-500/30 transition-shadow duration-300">
-                        <div class="flex justify-between items-start">
+                </div>
+
+                <div class="relative pl-12 group">
+                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
+                    <div class="glass-card p-8 rounded-xl">
+                        <div class="flex flex-col sm:flex-row justify-between mb-4">
                             <div>
-                                <h3 class="text-2xl font-semibold text-white">AI Full Stack Developer</h3>
-                                <p class="text-indigo-400">Technology at Arizona State University</p>
+                                <h3 class="text-xl font-bold text-white">AI Full Stack Developer</h3>
+                                <p class="text-indigo-400">Enterprise Technology at ASU</p>
                             </div>
-                            <span class="text-gray-400">Aug 2024 - May 2025</span>
+                            <span class="text-sm text-gray-400 font-mono mt-2 sm:mt-0">Aug 2024 - May 2025</span>
                         </div>
-                        <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
-                            <li>Optimized Data Ingestion Pipeline - Spearheaded a 95% reduction in file chunking times for large datasets (from 1500 s to 4.87s) by integrating an advanced chunking approach, enhancing data processing efficiency</li>
-                            <li>Developed a CI/CD pipeline to streamline end-to-end deployment workflow: iteratively updated and tested code in SageMaker, managed
-                            version control, dockerized the application, published image to ECR & deployed to Lambda for serverless execution.</li>
-                            <li>Engineered a RAG pipeline by integrating the Google Drive API to extract & index into Open Search, empowering seamless Retrieval-Augmented Generation (RAG) for fast and precise content discovery</li>
+                        <ul class="list-disc list-outside ml-4 text-gray-400 space-y-2 text-sm md:text-base">
+                            <li>Reduced file chunking time by 95% (1500s to 4.87s) via advanced chunking strategies.</li>
+                            <li>Developed CI/CD pipelines: Dockerized applications, published to ECR, and deployed on Lambda.</li>
+                            <li>Engineered RAG pipelines integrating Google Drive API with OpenSearch.</li>
                         </ul>
                     </div>
-                    <div class="bg-gray-800/50 p-6 rounded-lg shadow-lg hover:shadow-indigo-500/30 transition-shadow duration-300">
-                        <div class="flex justify-between items-start">
+                </div>
+
+                <div class="relative pl-12 group">
+                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
+                    <div class="glass-card p-8 rounded-xl">
+                        <div class="flex flex-col sm:flex-row justify-between mb-4">
                             <div>
-                                <h3 class="text-2xl font-semibold text-white">ML Developer</h3>
+                                <h3 class="text-xl font-bold text-white">ML Developer</h3>
                                 <p class="text-indigo-400">Tata Consultancy Services</p>
                             </div>
-                            <span class="text-gray-400">Aug 2021 - Aug 2023</span>
+                            <span class="text-sm text-gray-400 font-mono mt-2 sm:mt-0">Aug 2021 - Aug 2023</span>
                         </div>
-                        <ul class="list-disc list-outside mt-4 text-gray-300 space-y-2">
-                            <li>Engineered core components for a domain-specific search engine (Cognitive Product Support), enhanced search accuracy by 30%.
-                            </li>
-                            <li>Crafted Data Lens, a component for training custom NER models, achieving an impressive 80% - 90% accuracy.</li>
-                            <li>Demonstrated expertise in Generative AI, Prompt Engineering by developing advanced GPT-powered bots handling over 5,000+ interactions daily. Delivered impactful client demos, earning high praise from esteemed clientele.
-                            </li>
-                            <li>Led the development of an automated document processing solution using Textract, and built a POC for extracting data from handwritten forms.</li>
+                        <ul class="list-disc list-outside ml-4 text-gray-400 space-y-2 text-sm md:text-base">
+                            <li>Enhanced search engine accuracy by 30% for domain-specific products.</li>
+                            <li>Created 'Data Lens' for NER model training, achieving 80-90% accuracy.</li>
+                            <li>Developed GPT-powered bots handling 5,000+ daily interactions.</li>
                         </ul>
                     </div>
-                    <div class="bg-gray-800/50 p-6 rounded-lg shadow-lg hover:shadow-indigo-500/30 transition-shadow duration-300">
-                        <div class="flex justify-between items-start">
+                </div>
+
+                 <div class="relative pl-12 group">
+                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
+                    <div class="glass-card p-8 rounded-xl">
+                        <div class="flex flex-col sm:flex-row justify-between mb-4">
                             <div>
-                                <h3 class="text-2xl font-semibold text-white">ML Research Project Intern</h3>
+                                <h3 class="text-xl font-bold text-white">ML Research Intern</h3>
                                 <p class="text-indigo-400">Tata Consultancy Services</p>
                             </div>
-                            <span class="text-gray-400">Jan 2021 - Aug 2021</span>
+                            <span class="text-sm text-gray-400 font-mono mt-2 sm:mt-0">Jan 2021 - Aug 2021</span>
                         </div>
-                        <ul class="list-disc list-outside mt-4 text-gray-300 space-y-2">
-                            <li>Improved detection accuracy by 6% on NetML, CICIDS2017, and non-vpn2016 datasets through data refinement techniques, and Bagging & Boosting algorithms.</li>
-                            <li>Achieved a top 5 position in the NetML Network Traffic Analytics Challenge 2020 and presented research findings at ICAIIC 2022 to
-                            over 300 peers and industry professionals.
-                            </li>
-                            <li>Orchestrated end-to-end machine learning workflow using Django, encompassing ingestion, EDA, training, and evaluation.
-                                </li>
+                        <ul class="list-disc list-outside ml-4 text-gray-400 space-y-2 text-sm md:text-base">
+                            <li>Improved NetML malware detection accuracy by 6% using Boosting algorithms.</li>
+                            <li>Achieved top 5 position in Network Traffic Analytics Challenge 2020.</li>
                         </ul>
                     </div>
                 </div>
+
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="min-h-screen flex items-center fade-in-section">
-            <div>
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">Projects</h2>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <!-- Project Card -->
-                    <div class="bg-gray-800 rounded-lg overflow-hidden group">
-                        <img src="src/ai_resume_anlayzer.png" alt="AI Resume Analyzer" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-2">AI Resume Analyzer</h3>
-                            <p class="text-gray-400 mb-4"> AWS-powered AI Resume Analyzer leveraging Amazon Bedrock's LLM, API Gateway, and Lambda to assess job fit, identify skill gaps, and provide AI-driven career insights through a Streamlit-based UI.</p>
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/Ajaytherala/AI-Resume-Analyzer" class="text-indigo-400 hover:underline">View Code</a>
-                            </div>
-                        </div>
+        <section id="projects" class="py-20 px-8 lg:px-20 bg-black/20">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center">
+                <span class="text-gradient mr-3">04.</span> Projects
+                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <div class="glass-card rounded-xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/20 transition-all z-10"></div>
+                        <img src="src/ai_resume_anlayzer.png" alt="Resume Analyzer" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
                     </div>
-                    <!-- Project Card -->
-                    <div class="bg-gray-800 rounded-lg overflow-hidden group">
-                        <img src="src/big_data_analysis.png" alt="Analysis of Yelp Dataset" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-2">Analysis of Yelp Dataset</h3>
-                            <p class="text-gray-400 mb-4">Optimized Yelp dataset processing by converting JSON to Parquet, leveraging PySpark & Spark SQL for scalable ETL, data transformations, and complex queries in a distributed environment.</p>
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/Ajaytherala/Analysis-of-Yelp-Dataset" class="text-indigo-400 hover:underline">View Code</a>
-                            </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">AI Resume Analyzer</h3>
+                        <p class="text-gray-400 text-sm mb-4">AWS-powered analyzer using Bedrock LLM, API Gateway, and Lambda to assess job fit and skill gaps.</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">AWS Bedrock</span>
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">Lambda</span>
                         </div>
-                    </div>
-                    <div class="bg-gray-800 rounded-lg overflow-hidden group">
-                        <img src="src/analyzing_hallucinations.jpg" alt="Analyzing Hallucinations in Multi modal LLM's" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-2">Analysis of Yelp Dataset</h3>
-                            <p class="text-gray-400 mb-4">Benchmarked state-of-the-art MLLMs across VQAv2 and CLEVR datasets under multimodal distribution shifts, revealing key robustness
-                            gaps in synthetic and complex reasoning settings.</p>
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/shamanthak-hegde/CSE576-NLP" class="text-indigo-400 hover:underline">View Code</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-800 rounded-lg overflow-hidden group">
-                        <img src="src/sql_querying_agent.png" alt="SQL Querying Agent" class="w-full h-48 object-contain group-hover:scale-105 transition-transform duration-300 bg-black">
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold text-white mb-2">SQL Querying Agent</h3>
-                            <p class="text-gray-400 mb-4">
-                                Enables querying structured databases using plain English.  
-                                Translates natural language → SQL → executes → returns results.
-                            </p>
-                            <p class="text-gray-400 mb-2"><span class="font-semibold">Tech stack:</span> LLMs, SQLAlchemy, DB connectors, LangChain-style orchestration.</p>
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/Ajaytherala/Agentic-AI" target="_blank" class="text-indigo-400 hover:underline">View Code</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Multi-Agent System Card -->
-                    <div class="bg-gray-800 rounded-lg overflow-hidden group">
-                        <img src="src/multi_agent_system.png" alt="Multi-Agent System" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold text-white mb-2">Multi-Agent Architecture System</h3>
-                            <p class="text-gray-400 mb-4">
-                                Demonstrates collaboration of specialized agents:  
-                                Analyst → Expert → Reviewer → End.  
-                                Automates schema analysis, SQL execution, and report generation.
-                            </p>
-                            <p class="text-gray-400 mb-2"><span class="font-semibold">Outcome:</span> Human-like agents collaborate to transform raw data into structured insights (PDF reports).</p>
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/Ajaytherala/Agentic-AI" target="_blank" class="text-indigo-400 hover:underline">View Code</a>
-                            </div>
-                        </div>
+                        <a href="https://github.com/Ajaytherala/AI-Resume-Analyzer" target="_blank" class="inline-block mt-4 text-white hover:text-indigo-400 transition-colors"><i class="fab fa-github mr-1"></i> View Code</a>
                     </div>
                 </div>
-            </div>
-        </section>
 
-
-        <!-- Publications Section -->
-        <section id="publications" class="min-h-screen flex items-center fade-in-section">
-            <div>
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">Publications</h2>
-                <div class="space-y-6">
-                    <!-- Publication Item -->
-                    <div class="bg-gray-800/50 p-6 rounded-lg">
-                        <h3 class="text-xl font-semibold text-white">Evaluating Multimodal Large Language Models across Distribution Shifts and Augmentations</h3>
-                        <p class="text-indigo-400">2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)</p>
-                        <a href="https://ieeexplore.ieee.org/document/10677899" class="text-indigo-400 hover:underline mt-2 inline-block">Read More</a>
+                <div class="glass-card rounded-xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/20 transition-all z-10"></div>
+                        <img src="src/big_data_analysis.png" alt="Yelp Dataset" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
                     </div>
-                    <div class="bg-gray-800/50 p-6 rounded-lg">
-                        <h3 class="text-xl font-semibold text-white"> NetMD- Network Traffic Analysis and Malware Detection</h3>
-                        <p class="text-indigo-400">2022 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)</p>
-                        <a href="https://ieeexplore.ieee.org/document/9722691" class="text-indigo-400 hover:underline mt-2 inline-block">Read More</a>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">Yelp Dataset Analysis</h3>
+                        <p class="text-gray-400 text-sm mb-4">Scalable ETL and data transformation using PySpark and Spark SQL on massive datasets.</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">PySpark</span>
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">Big Data</span>
+                        </div>
+                        <a href="https://github.com/Ajaytherala/Analysis-of-Yelp-Dataset" target="_blank" class="inline-block mt-4 text-white hover:text-indigo-400 transition-colors"><i class="fab fa-github mr-1"></i> View Code</a>
                     </div>
                 </div>
+
+                <div class="glass-card rounded-xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden relative">
+                         <div class="absolute inset-0 bg-black/50 group-hover:bg-black/20 transition-all z-10"></div>
+                        <img src="src/analyzing_hallucinations.jpg" alt="Hallucinations" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">LLM Hallucination Analysis</h3>
+                        <p class="text-gray-400 text-sm mb-4">Benchmarked MLLMs across VQAv2/CLEVR datasets to identify robustness gaps in reasoning.</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">NLP</span>
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">Research</span>
+                        </div>
+                         <a href="https://github.com/shamanthak-hegde/CSE576-NLP" target="_blank" class="inline-block mt-4 text-white hover:text-indigo-400 transition-colors"><i class="fab fa-github mr-1"></i> View Code</a>
+                    </div>
+                </div>
+
+                 <div class="glass-card rounded-xl overflow-hidden group">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/20 transition-all z-10"></div>
+                        <div class="w-full h-full bg-gray-800 flex items-center justify-center">
+                            <i class="fas fa-robot text-4xl text-gray-600"></i>
+                        </div>
+                         <img src="src/sql_querying_agent.png" onerror="this.style.display='none'" alt="Agent" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">SQL Querying Agent</h3>
+                        <p class="text-gray-400 text-sm mb-4">Natural Language to SQL translator using LangChain-style orchestration and DB connectors.</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">LangChain</span>
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">Agentic AI</span>
+                        </div>
+                         <a href="https://github.com/Ajaytherala/Agentic-AI" target="_blank" class="inline-block mt-4 text-white hover:text-indigo-400 transition-colors"><i class="fab fa-github mr-1"></i> View Code</a>
+                    </div>
+                </div>
+
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="min-h-screen flex items-center fade-in-section">
-            <div>
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Get In Touch</h2>
-                <p class="text-lg text-gray-300 mb-8 max-w-2xl">
-                    I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, feel free to reach out. I'll do my best to get back to you!
-                </p>
-                <div class="flex items-center space-x-6">
-                    <a href="mailto:john.doe@email.com" class="flex items-center space-x-2 text-lg text-gray-300 hover:text-indigo-400 transition-colors">
-                        <i class="fas fa-envelope"></i>
-                        <span>atherala@asu.edu</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/ajay-therala7/" target="_blank" class="text-gray-300 hover:text-indigo-400 transition-colors text-2xl">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/Ajaytherala" target="_blank" class="text-gray-300 hover:text-indigo-400 transition-colors text-2xl">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </div>
+        <section id="publications" class="py-20 px-8 lg:px-20">
+             <h2 class="text-3xl font-bold text-white mb-12 flex items-center">
+                <span class="text-gradient mr-3">05.</span> Publications
+                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
+            </h2>
+            <div class="space-y-6">
+                <a href="https://ieeexplore.ieee.org/document/10677899" target="_blank" class="block glass-card p-6 rounded-xl hover:border-indigo-500 transition-all group">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors">Evaluating Multimodal Large Language Models</h3>
+                        <i class="fas fa-external-link-alt text-gray-500 group-hover:text-white"></i>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-2">2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)</p>
+                </a>
+                
+                <a href="https://ieeexplore.ieee.org/document/9722691" target="_blank" class="block glass-card p-6 rounded-xl hover:border-indigo-500 transition-all group">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors">NetMD - Network Traffic Analysis and Malware Detection</h3>
+                        <i class="fas fa-external-link-alt text-gray-500 group-hover:text-white"></i>
+                    </div>
+                     <p class="text-gray-400 text-sm mt-2">2022 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)</p>
+                </a>
             </div>
         </section>
-        
+
+        <section id="contact" class="min-h-[70vh] flex flex-col justify-center px-8 lg:px-20 bg-black/30">
+            <p class="text-indigo-400 font-mono mb-4 text-center">What's Next?</p>
+            <h2 class="text-4xl md:text-6xl font-bold text-white mb-8 text-center">Get In Touch</h2>
+            <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto text-center">
+                I'm currently looking for new opportunities in AI and Data Engineering. Whether you have a question or just want to say hi, my inbox is always open.
+            </p>
+            <div class="flex justify-center items-center gap-8">
+                <a href="mailto:atherala@asu.edu" class="px-8 py-4 border border-indigo-500 text-indigo-400 font-mono rounded hover:bg-indigo-500/10 transition-all">
+                    Say Hello
+                </a>
+            </div>
+            
+            <footer class="mt-20 text-center text-gray-600 text-sm font-mono">
+                <p>Designed & Built by Ajay Therala</p>
+            </footer>
+        </section>
+
     </main>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // --- Typing Effect ---
-            const typingTextElement = document.getElementById('typing-text');
-            const phrases = ["Software Developer", "Published AI Researcher", "AI Engineer", "Problem Solver", "Generative AI Developer"];
-            let phraseIndex = 0;
-            let letterIndex = 0;
-            let currentPhrase = "";
-            let isDeleting = false;
+        // Typing Effect
+        const typingText = document.getElementById('typing-text');
+        const phrases = ["Software Developer", "AI Researcher", "Data Engineer", "Generative AI Specialist"];
+        let phraseIndex = 0, letterIndex = 0, isDeleting = false;
 
-            function type() {
-                const fullPhrase = phrases[phraseIndex];
-                if (isDeleting) {
-                    currentPhrase = fullPhrase.substring(0, letterIndex - 1);
-                    letterIndex--;
-                } else {
-                    currentPhrase = fullPhrase.substring(0, letterIndex + 1);
-                    letterIndex++;
-                }
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            const displayed = currentPhrase.substring(0, letterIndex + (isDeleting ? -1 : 1));
+            typingText.innerHTML = displayed + '<span class="typing-cursor"></span>';
+            
+            letterIndex += isDeleting ? -1 : 1;
 
-                typingTextElement.innerHTML = currentPhrase + '<span class="typing-cursor"></span>';
-
-                let typeSpeed = 150;
-                if (isDeleting) {
-                    typeSpeed /= 2;
-                }
-
-                if (!isDeleting && letterIndex === fullPhrase.length) {
-                    typeSpeed = 2000; // Pause at end
-                    isDeleting = true;
-                } else if (isDeleting && letterIndex === 0) {
-                    isDeleting = false;
-                    phraseIndex = (phraseIndex + 1) % phrases.length;
-                }
-
-                setTimeout(type, typeSpeed);
+            let speed = isDeleting ? 50 : 100;
+            if (!isDeleting && letterIndex === currentPhrase.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && letterIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
             }
-            type();
+            setTimeout(type, speed);
+        }
+        type();
 
-            // --- Active Nav Link on Scroll ---
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('.nav-link');
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
 
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.5 // 50% of the section must be visible
-            };
+        // Scroll Spy Active State
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        navLinks.forEach(link => {
-                            link.classList.remove('active');
-                            if (link.getAttribute('href').substring(1) === entry.target.id) {
-                                link.classList.add('active');
-                            }
-                        });
-                    }
-                });
-            }, observerOptions);
-
+        window.addEventListener('scroll', () => {
+            let current = '';
             sections.forEach(section => {
-                observer.observe(section);
-            });
-            
-            // --- Fade-in Sections on Scroll ---
-            const fadeInSections = document.querySelectorAll('.fade-in-section');
-            const fadeInObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            fadeInSections.forEach(section => {
-                fadeInObserver.observe(section);
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
             });
 
-            // --- Mobile Menu Toggle ---
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
-
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            
-            // Close mobile menu when a link is clicked
-            mobileMenuLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
             });
         });
     </script>
