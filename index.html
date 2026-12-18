@@ -3,12 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ajay Therala | AI Engineer</title>
+    <title>Ajay Therala | Senior Software Engineer, Generative AI</title>
+    <meta name="description" content="Ajay Therala: Senior Software Engineer, Generative AI. MCP servers, RAG pipelines and agentic AI systems on AWS. MS in Computer Science, two IEEE publications. Atlanta, GA.">
+    <link rel="canonical" href="https://ajaytherala.github.io/">
+    <meta name="theme-color" content="#0B0F19">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ajaytherala.github.io/">
+    <meta property="og:title" content="Ajay Therala | Senior Software Engineer, Generative AI">
+    <meta property="og:description" content="MCP servers, RAG pipelines and agentic AI systems on AWS. MS in Computer Science, two IEEE publications.">
+    <meta property="og:image" content="https://ajaytherala.github.io/src/Ajay_Therala_Professional_Photo.JPEG">
+    <meta name="twitter:card" content="summary">
+
+    <script>document.documentElement.classList.add('js');</script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
     <script>
         tailwind.config = {
             theme: {
@@ -18,1357 +30,1022 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        primary: '#6366F1', // Indigo 500
-                        secondary: '#A855F7', // Purple 500
+                        primary: '#6366F1',
+                        secondary: '#A855F7',
                         dark: '#0B0F19',
                     },
-                    animation: {
-                        'blob': 'blob 7s infinite',
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                    },
-                    keyframes: {
-                        blob: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
-                        },
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
                 }
             }
         }
     </script>
 
     <style>
-        body {
-            background: linear-gradient(135deg, #0a0e27 0%, #1a0b2e 25%, #16213e 50%, #0f1922 75%, #050505 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-            color: #E5E7EB;
-            overflow-x: hidden;
-            cursor: none;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* Custom Cursor */
-        .custom-cursor {
-            position: fixed;
-            width: 20px;
-            height: 20px;
-            border: 2px solid rgba(99, 102, 241, 0.5);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            transition: all 0.1s ease;
-            transform: translate(-50%, -50%);
-        }
-
-        .custom-cursor-dot {
-            position: fixed;
-            width: 8px;
-            height: 8px;
-            background: linear-gradient(135deg, #6366F1, #A855F7);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 10000;
-            transition: all 0.05s ease;
-            transform: translate(-50%, -50%);
-        }
-
-        .custom-cursor.hover {
-            width: 40px;
-            height: 40px;
-            background: rgba(99, 102, 241, 0.1);
-            border-color: rgba(168, 85, 247, 0.8);
-        }
-
-        /* Loading Screen */
-        .loading-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: linear-gradient(135deg, #0a0e27 0%, #1a0b2e 25%, #16213e 50%, #1a0b2e 75%, #0a0e27 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 3s ease infinite;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 99999;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-
-        .loading-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .loader {
-            width: 60px;
-            height: 60px;
-            border: 3px solid transparent;
-            border-top-color: #6366F1;
-            border-right-color: #A855F7;
-            border-bottom-color: #3B82F6;
-            border-radius: 50%;
-            animation: spin 1s linear infinite, colorShift 3s ease infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes colorShift {
-            0% { filter: hue-rotate(0deg); }
-            100% { filter: hue-rotate(360deg); }
-        }
-
-        /* Particle Background */
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+        /* Background: deep space base + slow aurora glows + faint dot grid + grain */
+        html { background: #060818; }
+        body { color: #E5E7EB; overflow-x: hidden; }
+        .bg-layer { position: fixed; inset: 0; pointer-events: none; }
+        .bg-aurora { z-index: -3; overflow: hidden; background: radial-gradient(120% 80% at 50% -10%, #111842 0%, #0a0d26 45%, #060818 100%); }
+        .bg-aurora span { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; animation: drift 28s ease-in-out infinite alternate; will-change: transform; }
+        .bg-aurora .a1 { top: -30vmax; left: -20vmax; background: radial-gradient(circle, rgba(99, 102, 241, .32), transparent 62%); }
+        .bg-aurora .a2 { top: -25vmax; right: -30vmax; background: radial-gradient(circle, rgba(168, 85, 247, .26), transparent 62%); animation-direction: alternate-reverse; animation-duration: 34s; }
+        .bg-aurora .a3 { bottom: -40vmax; left: 10vw; background: radial-gradient(circle, rgba(236, 72, 153, .14), transparent 62%); animation-duration: 40s; }
+        .bg-aurora .a4 { bottom: -35vmax; right: -25vmax; background: radial-gradient(circle, rgba(34, 211, 238, .12), transparent 62%); animation-direction: alternate-reverse; animation-duration: 31s; }
+        @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.12); } }
+        .bg-grid {
             z-index: -2;
-            pointer-events: none;
+            background-image: radial-gradient(rgba(165, 180, 252, .09) 1px, transparent 1.2px);
+            background-size: 28px 28px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 80%);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 80%);
         }
-
-        /* Ambient Background Glow - Enhanced */
-        .ambient-glow {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15), transparent 30%),
-                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.12), transparent 35%),
-                radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.1), transparent 40%),
-                radial-gradient(circle at 10% 90%, rgba(236, 72, 153, 0.08), transparent 30%);
-            z-index: -1;
-            pointer-events: none;
-            animation: glowPulse 8s ease-in-out infinite;
+        .bg-noise {
+            z-index: -1; opacity: .06;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
         }
-
-        @keyframes glowPulse {
-            0%, 100% { opacity: 0.8; }
-            50% { opacity: 1; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 40px 6px rgba(99, 102, 241, .35), inset 0 0 30px rgba(168, 85, 247, .35); }
+            50% { box-shadow: 0 0 70px 14px rgba(168, 85, 247, .4), inset 0 0 30px rgba(99, 102, 241, .45); }
         }
-
-        /* Glassmorphism Utilities */
-        .glass-panel {
-            background: linear-gradient(135deg, rgba(17, 24, 39, 0.8) 0%, rgba(31, 41, 55, 0.7) 100%);
-            backdrop-filter: blur(16px) saturate(180%);
-            -webkit-backdrop-filter: blur(16px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.1);
-        }
-
-        .glass-card {
-            background: linear-gradient(135deg, rgba(31, 41, 55, 0.5) 0%, rgba(17, 24, 39, 0.6) 100%);
-            backdrop-filter: blur(10px) saturate(150%);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2);
-        }
-
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .glass-card:hover::before {
-            left: 100%;
-        }
-
-        .glass-card:hover {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.1) 100%);
-            border-color: rgba(99, 102, 241, 0.5);
-            transform: translateY(-8px);
-            box-shadow: 
-                0 20px 40px -10px rgba(99, 102, 241, 0.5),
-                0 0 60px -10px rgba(168, 85, 247, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        /* Magnetic Button Effect */
-        .magnetic {
-            transition: transform 0.2s ease;
-        }
-
-        /* Scroll Reveal Animation */
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .scroll-reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Stats Counter Animation */
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #6366F1, #A855F7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Skill Progress Bar */
-        .skill-progress {
-            position: relative;
-            height: 8px;
-            background: rgba(99, 102, 241, 0.1);
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 0.5rem;
-        }
-
-        .skill-progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #6366F1, #A855F7);
-            border-radius: 10px;
-            width: 0;
-            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-progress-bar::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            animation: shimmer 2s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        /* Floating Action Button */
-        .fab-menu {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            z-index: 1000;
-        }
-
-        .fab-button {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #6366F1, #A855F7, #EC4899);
-            background-size: 200% 200%;
-            animation: gradientRotate 3s ease infinite;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        @keyframes gradientRotate {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .fab-button:hover {
-            transform: scale(1.1) rotate(90deg);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6);
-        }
-
-        .fab-actions {
-            position: absolute;
-            bottom: 70px;
-            right: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .fab-menu.open .fab-actions {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .fab-action {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(31, 41, 55, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #6366F1;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            transform: scale(0);
-        }
-
-        .fab-menu.open .fab-action {
-            transform: scale(1);
-        }
-
-        .fab-action:hover {
-            background: rgba(99, 102, 241, 0.2);
-            border-color: #A855F7;
-            color: #A855F7;
-        }
-
-        /* Section Background Variations */
-        section {
-            position: relative;
-        }
-
-        /* Mesh Gradient Backgrounds for Sections */
-        .section-gradient-blue {
-            background: 
-                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
-        }
-
-        .section-gradient-purple {
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
-        }
-
-        .section-gradient-indigo {
-            background: 
-                radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 60%),
-                radial-gradient(circle at 30% 70%, rgba(79, 70, 229, 0.05) 0%, transparent 50%);
-        }
-
-        .section-gradient-pink {
-            background: 
-                radial-gradient(circle at 70% 40%, rgba(236, 72, 153, 0.07) 0%, transparent 50%),
-                radial-gradient(circle at 30% 60%, rgba(219, 39, 119, 0.05) 0%, transparent 50%);
-        }
-
-        /* Animated Mesh Grid */
-        .mesh-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.3;
-            background-image: 
-                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: meshMove 20s linear infinite;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        @keyframes meshMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B0F19;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(to bottom, #4F46E5, #A855F7);
-            border-radius: 10px;
-        }
-
-        /* Typing Cursor */
-        .typing-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1em;
-            background-color: #818cf8;
-            margin-left: 4px;
-            animation: blink 1s step-end infinite;
-        }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
         @keyframes blink { 50% { opacity: 0; } }
 
-        /* Timeline Connector */
-        .timeline-line::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 20px;
-            width: 2px;
-            background: linear-gradient(to bottom, #4F46E5, rgba(79, 70, 229, 0.1));
+        /* Custom cursor (desktop, motion allowed only) */
+        html.fancy-cursor body, html.fancy-cursor a, html.fancy-cursor button { cursor: none; }
+        .custom-cursor, .custom-cursor-dot { display: none; }
+        html.fancy-cursor .custom-cursor, html.fancy-cursor .custom-cursor-dot { display: block; }
+        .custom-cursor {
+            position: fixed; width: 22px; height: 22px; border: 2px solid rgba(99, 102, 241, .55);
+            border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+            transition: width .2s, height .2s, background .2s, border-color .2s;
+        }
+        .custom-cursor-dot {
+            position: fixed; width: 7px; height: 7px; background: linear-gradient(135deg, #6366F1, #A855F7);
+            border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%);
+        }
+        .custom-cursor.hover { width: 44px; height: 44px; background: rgba(99, 102, 241, .1); border-color: rgba(168, 85, 247, .8); }
+
+        /* Loader */
+        .loading-screen {
+            position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center;
+            background: #060818; transition: opacity .5s ease, visibility .5s ease;
+        }
+        .loading-screen.hidden { opacity: 0; visibility: hidden; }
+        .loader {
+            width: 56px; height: 56px; border-radius: 50%; border: 3px solid transparent;
+            border-top-color: #6366F1; border-right-color: #A855F7; animation: spin .9s linear infinite;
         }
 
-        .nav-link.active {
-            color: #fff;
-            background: linear-gradient(90deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
-            border-left: 3px solid #6366F1;
-            padding-left: 1rem;
+        #particles-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60;
+            background: linear-gradient(90deg, #6366F1, #A855F7, #EC4899);
         }
-        
-        /* Gradient Text */
+
+        /* Glass */
+        .glass-panel {
+            background: linear-gradient(180deg, rgba(13, 16, 40, .72) 0%, rgba(8, 10, 28, .78) 100%);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+        .glass-card {
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, rgba(36, 40, 84, .45) 0%, rgba(14, 17, 40, .62) 100%);
+            backdrop-filter: blur(10px) saturate(150%);
+            -webkit-backdrop-filter: blur(10px) saturate(150%);
+            border: 1px solid rgba(165, 180, 252, .09);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .25);
+            transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+        }
+        .glass-card:hover { border-color: rgba(129, 140, 248, .35); box-shadow: 0 10px 40px rgba(99, 102, 241, .15); }
+
+        /* Spotlight that follows the pointer inside a card */
+        .spot::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+            background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(129, 140, 248, .14), transparent 45%);
+        }
+        .spot:hover::after { opacity: 1; }
+
+        /* Gradient border card */
+        .gradient-border { position: relative; border-radius: 1.5rem; padding: 1px; background: linear-gradient(135deg, rgba(99,102,241,.8), rgba(168,85,247,.5), rgba(236,72,153,.6)); }
+        .gradient-border > div { border-radius: calc(1.5rem - 1px); }
+
         .text-gradient {
-            background: linear-gradient(to right, #818cf8, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-number {
+            font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 700; line-height: 1.05;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .chip {
+            display: inline-flex; align-items: center; gap: .35rem; font-family: 'JetBrains Mono', monospace;
+            font-size: .75rem; color: #c7d2fe; background: rgba(99, 102, 241, .12);
+            border: 1px solid rgba(129, 140, 248, .2); padding: .25rem .6rem; border-radius: .45rem;
+        }
+
+        /* Section rhythm */
+        .section { position: relative; z-index: 1; padding: 6rem 1.25rem; }
+        @media (min-width: 640px) { .section { padding: 7rem 2.5rem; } }
+        @media (min-width: 1024px) { .section { padding: 7rem 4.5rem; } }
+        .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: #818cf8; letter-spacing: .06em; }
+
+        /* Reveal */
+        .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1); }
+        .js .reveal.active { opacity: 1; transform: none; }
+        .hero-in > * { animation: fadeUp .8s cubic-bezier(.4,0,.2,1) both; }
+        .hero-in > *:nth-child(2) { animation-delay: .08s; } .hero-in > *:nth-child(3) { animation-delay: .16s; }
+        .hero-in > *:nth-child(4) { animation-delay: .24s; } .hero-in > *:nth-child(5) { animation-delay: .32s; }
+        .hero-in > *:nth-child(6) { animation-delay: .4s; }  .hero-in > *:nth-child(7) { animation-delay: .48s; }
+
+        /* Orbit */
+        .orbit { position: relative; width: min(440px, 100%); aspect-ratio: 1; margin-inline: auto; }
+        .ring { position: absolute; border-radius: 50%; border: 1px dashed rgba(129, 140, 248, .28); }
+        .ring-outer { inset: 0; animation: spin 70s linear infinite; }
+        .ring-inner { inset: 21%; animation: spin 45s linear infinite reverse; border-color: rgba(192, 132, 252, .3); }
+        .node { position: absolute; transform: translate(-50%, -50%); }
+        .ring-outer .node > span { animation: spin 70s linear infinite reverse; }
+        .ring-inner .node > span { animation: spin 45s linear infinite; }
+        .node > span { display: inline-flex; }
+        .orbit-chip {
+            align-items: center; gap: .4rem; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+            color: #e0e7ff; padding: .4rem .75rem; border-radius: 999px; background: rgba(17, 24, 39, .85);
+            border: 1px solid rgba(129, 140, 248, .35); box-shadow: 0 0 18px rgba(99, 102, 241, .25);
+        }
+        .orbit-icon {
+            width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: 1rem; font-size: 1.35rem;
+            color: #c7d2fe; background: rgba(17, 24, 39, .85); border: 1px solid rgba(192, 132, 252, .35);
+            box-shadow: 0 0 18px rgba(168, 85, 247, .25);
+        }
+        .core {
+            position: absolute; inset: 37%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: radial-gradient(circle at 30% 30%, #818cf8, #6366F1 45%, #7c3aed 80%);
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        /* Experience tabs */
+        .tab {
+            text-align: left; padding: .85rem 1.1rem; border-radius: .75rem; border: 1px solid transparent;
+            color: #9ca3af; transition: background .25s, color .25s, border-color .25s; white-space: nowrap; flex-shrink: 0;
+        }
+        .tab:hover { color: #e5e7eb; background: rgba(255, 255, 255, .04); }
+        .tab[aria-selected="true"] {
+            color: #fff; border-color: rgba(129, 140, 248, .35);
+            background: linear-gradient(90deg, rgba(99, 102, 241, .22), rgba(168, 85, 247, .08));
+            box-shadow: inset 3px 0 0 #818cf8;
+        }
+        .tabpanel[hidden] { display: none; }
+        .js .tabpanel:not([hidden]) { animation: fadeUp .45s ease both; }
+        .impact { border-radius: .9rem; padding: 1rem 1.1rem; background: rgba(99, 102, 241, .08); border: 1px solid rgba(129, 140, 248, .18); }
+        .impact strong { display: block; font-size: 1.6rem; line-height: 1.1; font-weight: 700; }
+        .bullets li { position: relative; padding-left: 1.4rem; }
+        .bullets li::before { content: ''; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 2px; background: linear-gradient(135deg, #6366F1, #A855F7); transform: rotate(45deg); }
+
+        /* Marquee */
+        .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+        .marquee-track { display: flex; gap: 1rem; width: max-content; animation: marquee 40s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+
+        /* Nav */
+        .sidebar { box-shadow: inset -1px 0 0 rgba(165, 180, 252, .12), 8px 0 40px rgba(0, 0, 0, .25); }
+        .nav-link.active { color: #fff; background: linear-gradient(90deg, rgba(99, 102, 241, .16) 0%, transparent 100%); box-shadow: inset 3px 0 0 #6366F1; }
+        .typing-cursor { display: inline-block; width: 2px; height: 1em; background: #818cf8; margin-left: 2px; vertical-align: -2px; animation: blink 1s step-end infinite; }
+
+        a:focus-visible, button:focus-visible { outline: 2px solid #A855F7; outline-offset: 3px; border-radius: 6px; }
+        .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100000; background: #6366F1; color: #fff; padding: .6rem 1rem; border-radius: .5rem; font-weight: 600; }
+        .skip-link:focus { top: 1rem; }
+
+        /* Project illustrations */
+        .pv-twinkle { animation: twinkle 3s ease-in-out infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+        .pv-dash { stroke-dasharray: 4 6; animation: dash 1.4s linear infinite; }
+        @keyframes dash { to { stroke-dashoffset: -20; } }
+        .pv-scan { animation: scan 2.6s ease-in-out infinite alternate; }
+        @keyframes scan { to { transform: translateY(94px); } }
+        .pv-grow { transform-box: fill-box; transform-origin: bottom; animation: grow 2.6s ease-in-out infinite alternate; }
+        @keyframes grow { from { transform: scaleY(.6); } to { transform: scaleY(1); } }
+        .pv-float { animation: floaty 4s ease-in-out infinite; }
+        @keyframes floaty { 50% { transform: translateY(-5px); } }
+        .pv-wave { animation: wave 6s linear infinite; }
+        @keyframes wave { to { transform: translateX(-250px); } }
+        .pv-gauge { stroke-dasharray: 201; stroke-dashoffset: 201; animation: gauge 3s ease-out infinite alternate; }
+        @keyframes gauge { to { stroke-dashoffset: 50; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .js .reveal { opacity: 1 !important; transform: none !important; }
+            #particles-canvas { display: none; }
+            .pv-gauge { stroke-dashoffset: 50; }
         }
     </style>
 </head>
-<body class="flex flex-col lg:flex-row min-h-screen">
+<body class="lg:flex min-h-screen">
+    <a href="#experience" class="skip-link">Skip to experience</a>
 
-    <!-- Loading Screen -->
-    <div class="loading-screen">
-        <div class="loader"></div>
-    </div>
+    <div class="bg-layer bg-aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+    <div class="bg-layer bg-grid" aria-hidden="true"></div>
+    <div class="bg-layer bg-noise" aria-hidden="true"></div>
+    <div class="loading-screen" aria-hidden="true"><div class="loader"></div></div>
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <div class="custom-cursor-dot" aria-hidden="true"></div>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="custom-cursor-dot"></div>
-
-    <!-- Particle Background -->
-    <canvas id="particles-canvas"></canvas>
-
-    <div class="ambient-glow"></div>
-
-    <!-- Floating Action Button -->
-    <div class="fab-menu hidden lg:flex">
-        <div class="fab-actions">
-            <a href="#about" class="fab-action" title="About"><i class="fas fa-user"></i></a>
-            <a href="#skills" class="fab-action" title="Skills"><i class="fas fa-code"></i></a>
-            <a href="#projects" class="fab-action" title="Projects"><i class="fas fa-folder"></i></a>
-            <a href="#contact" class="fab-action" title="Contact"><i class="fas fa-envelope"></i></a>
-        </div>
-        <div class="fab-button">
-            <i class="fas fa-compass"></i>
-        </div>
-    </div>
-    
-    <nav class="hidden lg:flex w-72 h-screen sticky top-0 flex-col justify-between glass-panel border-r-0 z-50 py-10 px-6">
+    <!-- Desktop sidebar -->
+    <nav class="hidden lg:flex w-72 h-screen sticky top-0 flex-col justify-between glass-panel sidebar border-0 z-50 py-10 px-6 shrink-0" aria-label="Main">
         <div class="text-center">
             <div class="relative w-32 h-32 mx-auto mb-6 group">
-                <div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-full blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
-                <img src="src/Ajay_Therala_Professional_Photo.JPEG" alt="Ajay Therala" class="relative w-full h-full rounded-full object-cover border-2 border-white/10 shadow-2xl">
+                <div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-full blur opacity-40 group-hover:opacity-70 transition duration-500"></div>
+                <img src="src/Ajay_Therala_Professional_Photo.JPEG" alt="Ajay Therala" width="128" height="128" class="relative w-full h-full rounded-full object-cover border-2 border-white/10 shadow-2xl">
             </div>
-            <h1 class="text-3xl font-bold text-white mb-2 tracking-tight">Ajay Therala</h1>
-            <div class="h-6 text-indigo-400 font-mono text-sm" id="typing-text"></div>
+            <p class="text-3xl font-bold text-white mb-2 tracking-tight">Ajay Therala</p>
+            <div class="h-6 text-indigo-400 font-mono text-sm" id="typing-text">Senior Software Engineer</div>
         </div>
 
         <div class="space-y-1 w-full">
             <a href="#about" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">About</a>
-            <a href="#education" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Education</a>
-            <a href="#skills" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Skills</a>
             <a href="#experience" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Experience</a>
             <a href="#projects" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Projects</a>
-            <a href="#publications" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Publications</a>
+            <a href="#skills" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Skills</a>
+            <a href="#research" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Research &amp; Education</a>
+            <a href="#contact" class="nav-link block text-gray-400 hover:text-white py-2 px-4 rounded transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Contact</a>
         </div>
 
         <div class="space-y-3">
-            <div class="flex justify-center space-x-4 mb-4">
-                <a href="https://linkedin.com/in/ajay-therala7/" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
-                <a href="https://github.com/Ajaytherala" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i></a>
-                <a href="mailto:atherala@asu.edu" class="text-gray-400 hover:text-white transition-colors"><i class="fas fa-envelope text-xl"></i></a>
+            <div class="flex justify-center space-x-5 mb-4">
+                <a href="https://linkedin.com/in/ajay-therala7/" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                <a href="https://github.com/Ajaytherala" target="_blank" rel="noopener" aria-label="GitHub" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i></a>
+                <a href="mailto:ajaytherala.07@gmail.com" aria-label="Email" class="text-gray-400 hover:text-white transition-colors"><i class="fas fa-envelope text-xl"></i></a>
             </div>
-            <a href="src/Ajay Therala's Resume.pdf" download class="block w-full text-center bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white font-bold py-3 rounded-lg shadow-lg shadow-indigo-500/20 transition-all transform hover:-translate-y-0.5 magnetic">
+            <a href="src/Ajay Therala's Resume.pdf" download class="block w-full text-center bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white font-bold py-3 rounded-lg shadow-lg shadow-indigo-500/20 transition-all magnetic">
                 <i class="fas fa-download mr-2"></i> Resume
             </a>
         </div>
     </nav>
 
-    <header class="lg:hidden fixed top-0 w-full glass-panel z-50 border-b border-white/5">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <h1 class="text-xl font-bold text-white tracking-tight">AT.</h1>
-            <button id="mobile-menu-button" class="text-gray-300 focus:outline-none">
+    <!-- Mobile header -->
+    <header class="lg:hidden fixed top-0 w-full glass-panel z-50 border-x-0 border-t-0">
+        <div class="px-5 py-4 flex justify-between items-center">
+            <a href="#about" class="text-xl font-bold text-white tracking-tight">AT<span class="text-gradient">.</span></a>
+            <button id="mobile-menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="text-gray-300 w-10 h-10">
                 <i class="fas fa-bars text-2xl"></i>
             </button>
         </div>
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full glass-panel border-b border-white/5 py-4 px-6 flex flex-col space-y-4 shadow-2xl">
-            <a href="#about" class="text-gray-300 hover:text-primary">About</a>
-            <a href="#education" class="text-gray-300 hover:text-primary">Education</a>
-            <a href="#skills" class="text-gray-300 hover:text-primary">Skills</a>
-            <a href="#experience" class="text-gray-300 hover:text-primary">Experience</a>
-            <a href="#projects" class="text-gray-300 hover:text-primary">Projects</a>
-            <a href="#contact" class="text-gray-300 hover:text-primary">Contact</a>
-            <a href="src/Ajay Therala's Resume.pdf" download class="text-primary font-semibold">Download CV</a>
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full glass-panel border-x-0 py-4 px-6 flex flex-col space-y-4 shadow-2xl">
+            <a href="#about" class="text-gray-300 hover:text-white">About</a>
+            <a href="#experience" class="text-gray-300 hover:text-white">Experience</a>
+            <a href="#projects" class="text-gray-300 hover:text-white">Projects</a>
+            <a href="#skills" class="text-gray-300 hover:text-white">Skills</a>
+            <a href="#research" class="text-gray-300 hover:text-white">Research &amp; Education</a>
+            <a href="#contact" class="text-gray-300 hover:text-white">Contact</a>
+            <a href="src/Ajay Therala's Resume.pdf" download class="text-indigo-400 font-semibold"><i class="fas fa-download mr-2"></i>Download Resume</a>
         </div>
     </header>
 
-    <main class="flex-1 lg:h-screen lg:overflow-y-auto w-full scroll-smooth">
-        
-        <section id="about" class="min-h-screen flex items-center justify-center p-8 lg:p-20 relative overflow-hidden">
-            <div class="absolute top-20 right-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
-            <div class="absolute bottom-20 left-20 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
-            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-5 animate-blob animation-delay-4000"></div>
+    <main id="main" class="flex-1 min-w-0 relative z-10">
 
-            <div class="max-w-4xl z-10 animate-fade-in-up">
-                <p class="text-indigo-400 font-mono mb-4 tracking-wider text-left">Hello, I am</p>
-                <h2 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight text-left">
-                    Ajay <span class="text-gradient">Therala</span>
-                </h2>
-                <h3 class="text-2xl md:text-3xl text-gray-300 mb-8 font-light text-left">
-                    Building the future with <span class="text-white font-semibold">Generative AI</span> & <span class="text-white font-semibold">Agentic AI Systems</span>.
-                </h3>
-                <p class="text-lg text-gray-400 mb-10 leading-relaxed max-w-2xl text-left">
-                    AI/ML Engineer with 4 years of experience & published researcher building production-grade RAG pipelines, Generative AI, and Agentic AI systems. Skilled in Machine Learning, NLP, LLM orchestration, scalable AWS deployments, and CI/CD Pipelines.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact" class="px-8 py-3 border border-white/20 text-white font-bold rounded hover:bg-white/5 transition-colors magnetic">Contact Me</a>
+        <!-- ============ HERO ============ -->
+        <section id="about" class="relative min-h-screen flex items-center px-5 pt-28 pb-16 sm:px-10 lg:px-[4.5rem] lg:py-16 overflow-hidden">
+            <div class="absolute top-16 right-10 w-80 h-80 bg-purple-600 rounded-full filter blur-[110px] opacity-20 pointer-events-none"></div>
+            <div class="absolute bottom-10 left-10 w-80 h-80 bg-indigo-600 rounded-full filter blur-[110px] opacity-20 pointer-events-none"></div>
+
+            <div class="relative w-full grid xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-14 items-center">
+                <div class="hero-in">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="src/Ajay_Therala_Professional_Photo.JPEG" alt="" width="56" height="56" class="lg:hidden w-14 h-14 rounded-full object-cover border-2 border-indigo-400/40">
+                        <span class="inline-flex items-center gap-2 text-xs sm:text-sm text-gray-300 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full">
+                            <span class="relative flex w-2 h-2"><span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span><span class="relative inline-flex w-2 h-2 rounded-full bg-emerald-400"></span></span>
+                            Now: Hexaware Technologies · Client Corpay · Atlanta, GA
+                        </span>
+                    </div>
+                    <p class="eyebrow mb-3">Hello, I am</p>
+                    <h1 class="text-5xl sm:text-7xl 2xl:text-8xl font-bold text-white leading-[1.02] tracking-tight mb-6">
+                        Ajay <span class="text-gradient">Therala</span>
+                    </h1>
+                    <p class="text-2xl sm:text-3xl text-gray-300 font-light leading-snug mb-6 max-w-3xl">
+                        <span class="text-white font-semibold">Senior Software Engineer, Generative AI.</span>
+                        I build MCP servers, RAG pipelines and agentic AI systems that run in production.
+                    </p>
+                    <p class="text-base sm:text-lg text-gray-400 leading-relaxed max-w-2xl mb-9">
+                        4+ years shipping AI on AWS: enterprise MCP connectors that give ChatGPT and Claude governed access to financial data, and RAG platforms that keep 15,000+ Canvas courses indexed. MS in Computer Science from Arizona State University, two IEEE publications.
+                    </p>
+                    <div class="flex flex-wrap gap-3 sm:gap-4 mb-12">
+                        <a href="#experience" class="px-7 py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-lg shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-shadow magnetic">See my work <i class="fas fa-arrow-down ml-2 text-sm"></i></a>
+                        <a href="src/Ajay Therala's Resume.pdf" download class="px-7 py-3 border border-white/20 text-white font-bold rounded-lg hover:bg-white/5 transition-colors magnetic"><i class="fas fa-download mr-2"></i>Resume</a>
+                        <a href="#contact" class="px-7 py-3 text-gray-300 font-bold rounded-lg hover:text-white transition-colors magnetic">Contact me</a>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
+                        <div class="glass-card spot rounded-xl p-4"><div class="stat-number" data-target="4" data-suffix="+">4+</div><p class="text-gray-400 text-sm mt-1">years in AI engineering</p></div>
+                        <div class="glass-card spot rounded-xl p-4"><div class="stat-number" data-target="24">24</div><p class="text-gray-400 text-sm mt-1">MCP tools, Corpay AI Connector</p></div>
+                        <div class="glass-card spot rounded-xl p-4"><div class="stat-number" data-target="15" data-suffix="K+">15K+</div><p class="text-gray-400 text-sm mt-1">Canvas courses kept in sync</p></div>
+                        <div class="glass-card spot rounded-xl p-4"><div class="stat-number" data-target="2">2</div><p class="text-gray-400 text-sm mt-1">IEEE publications</p></div>
+                    </div>
+                </div>
+
+                <!-- Tech orbit -->
+                <div class="hidden xl:block" aria-hidden="true">
+                    <div class="orbit">
+                        <div class="ring ring-outer">
+                            <div class="node" data-angle="-90"><span class="orbit-chip"><i class="fas fa-plug text-indigo-300"></i>MCP</span></div>
+                            <div class="node" data-angle="-30"><span class="orbit-chip"><i class="fas fa-magnifying-glass text-indigo-300"></i>RAG</span></div>
+                            <div class="node" data-angle="30"><span class="orbit-chip"><i class="fas fa-robot text-indigo-300"></i>Agents</span></div>
+                            <div class="node" data-angle="90"><span class="orbit-chip"><i class="fas fa-comments text-indigo-300"></i>LLMs</span></div>
+                            <div class="node" data-angle="150"><span class="orbit-chip"><i class="fas fa-shield-halved text-indigo-300"></i>Guardrails</span></div>
+                            <div class="node" data-angle="210"><span class="orbit-chip"><i class="fas fa-cubes text-indigo-300"></i>Terraform</span></div>
+                        </div>
+                        <div class="ring ring-inner">
+                            <div class="node" data-angle="0"><span class="orbit-icon"><i class="fab fa-python"></i></span></div>
+                            <div class="node" data-angle="90"><span class="orbit-icon"><i class="fab fa-aws"></i></span></div>
+                            <div class="node" data-angle="180"><span class="orbit-icon"><i class="fab fa-docker"></i></span></div>
+                            <div class="node" data-angle="270"><span class="orbit-icon"><i class="fas fa-database"></i></span></div>
+                        </div>
+                        <div class="core">
+                            <i class="fas fa-brain text-white text-3xl mb-1"></i>
+                            <span class="font-mono text-xs text-indigo-100 tracking-widest">GEN AI</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="education" class="py-20 px-8 lg:px-20 scroll-reveal section-gradient-indigo">
-            <div class="mesh-background"></div>
-            <h2 class="text-3xl font-bold text-white mb-12 flex items-center relative z-10">
-                <span class="text-gradient mr-3">01.</span> Education
-                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
-            </h2>
-            <div class="relative timeline-line space-y-12 pl-2">
-                <div class="relative pl-12 group scroll-reveal">
-                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
-                    <div class="glass-card p-8 rounded-xl">
-                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
-                            <h3 class="text-2xl font-semibold text-white text-left">Master of Science in Computer Science</h3>
-                            <span class="text-indigo-400 font-mono text-sm bg-indigo-500/10 px-3 py-1 rounded-full mt-2 md:mt-0">Aug 2023 - May 2025</span>
-                        </div>
-                        <p class="text-gray-300 text-lg mb-2 text-left">Arizona State University, Tempe, AZ</p>
-                        <p class="text-gray-500 font-mono text-sm mb-3 text-left">GPA: 3.93 / 4.0</p>
-                        <p class="text-gray-400 text-sm text-left">Coursework: Topics in NLP, Data Mining, Data Visualization, Statistical ML, Data Processing at Scale, Knowledge Representation & Reasoning</p>
-                    </div>
-                </div>
-                <div class="relative pl-12 group scroll-reveal">
-                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
-                    <div class="glass-card p-8 rounded-xl">
-                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
-                            <h3 class="text-2xl font-semibold text-white text-left">Bachelor of Technology in Information Technology</h3>
-                            <span class="text-indigo-400 font-mono text-sm bg-indigo-500/10 px-3 py-1 rounded-full mt-2 md:mt-0">Aug 2017 - July 2021</span>
-                        </div>
-                        <p class="text-gray-300 text-lg mb-2 text-left">Jawaharlal Nehru Technological University, Hyderabad, TS, India</p>
-                        <p class="text-gray-500 font-mono text-sm text-left">GPA: 9.21 / 10.0</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Animated Stats Section -->
-        <section class="py-16 px-8 lg:px-20 scroll-reveal" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.1) 50%, rgba(236, 72, 153, 0.08) 100%);">
-            <div class="mesh-background"></div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="text-center">
-                    <div class="stat-number" data-target="4">0</div>
-                    <p class="text-gray-400 mt-2 font-medium">Years Experience</p>
-                </div>
-                <div class="text-center">
-                    <div class="stat-number" data-target="2">0</div>
-                    <p class="text-gray-400 mt-2 font-medium">IEEE Publications</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="py-20 px-8 lg:px-20 bg-black/20 scroll-reveal section-gradient-purple">
-            <div class="mesh-background"></div>
-            <h2 class="text-3xl font-bold text-white mb-12 flex items-center relative z-10">
-                <span class="text-gradient mr-3">02.</span> Technical Arsenal
-                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
-            </h2>
-            
-            <!-- Skill Categories with Progress Bars -->
-            <div class="space-y-12 mb-12">
-                <div class="scroll-reveal">
-                    <h3 class="text-xl font-semibold text-indigo-400 mb-6">AI & Machine Learning</h3>
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">TensorFlow / PyTorch</span>
-                                <span class="text-indigo-400 font-mono text-sm">95%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="95"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">LangChain / LangGraph</span>
-                                <span class="text-indigo-400 font-mono text-sm">93%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="93"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">RAG Pipelines</span>
-                                <span class="text-indigo-400 font-mono text-sm">92%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="92"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">Agentic AI (AutoGen, CrewAI)</span>
-                                <span class="text-indigo-400 font-mono text-sm">90%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="90"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">Prompt Engineering</span>
-                                <span class="text-indigo-400 font-mono text-sm">94%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="94"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">scikit-learn / Pandas</span>
-                                <span class="text-indigo-400 font-mono text-sm">91%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="91"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="scroll-reveal">
-                    <h3 class="text-xl font-semibold text-purple-400 mb-6">Cloud & Data Engineering</h3>
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">AWS (Lambda, S3, SageMaker, Bedrock)</span>
-                                <span class="text-purple-400 font-mono text-sm">93%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="93"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">PySpark / Spark SQL / Hadoop</span>
-                                <span class="text-purple-400 font-mono text-sm">89%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="89"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">Docker / CI/CD / Jenkins</span>
-                                <span class="text-purple-400 font-mono text-sm">88%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="88"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">MongoDB / PostgreSQL / OpenSearch</span>
-                                <span class="text-purple-400 font-mono text-sm">91%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="91"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">Terraform / Infrastructure as Code</span>
-                                <span class="text-purple-400 font-mono text-sm">86%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="86"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">FastAPI / Django / Streamlit</span>
-                                <span class="text-purple-400 font-mono text-sm">90%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="90"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="scroll-reveal">
-                    <h3 class="text-xl font-semibold text-pink-400 mb-6">Programming & Development</h3>
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">Python</span>
-                                <span class="text-pink-400 font-mono text-sm">97%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="97"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-300">Git / CI/CD</span>
-                                <span class="text-pink-400 font-mono text-sm">87%</span>
-                            </div>
-                            <div class="skill-progress">
-                                <div class="skill-progress-bar" data-width="87"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <!-- ============ EXPERIENCE ============ -->
+        <section id="experience" class="section">
+            <div class="reveal mb-12">
+                <p class="eyebrow mb-3">01 / Experience</p>
+                <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Where I've shipped AI</h2>
             </div>
 
-            <!-- Technology Icons Grid -->
-            <h3 class="text-lg font-semibold text-gray-400 mb-6 text-center">Technology Stack</h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 scroll-reveal">
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fab fa-python text-4xl text-gray-400 group-hover:text-yellow-400 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">Python</span>
-                </div>
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fab fa-aws text-4xl text-gray-400 group-hover:text-orange-400 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">AWS</span>
-                </div>
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fas fa-brain text-4xl text-gray-400 group-hover:text-pink-500 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">TensorFlow</span>
-                </div>
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fas fa-database text-4xl text-gray-400 group-hover:text-blue-400 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">SQL/NoSQL</span>
-                </div>
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fab fa-docker text-4xl text-gray-400 group-hover:text-blue-500 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">Docker</span>
-                </div>
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fas fa-network-wired text-4xl text-gray-400 group-hover:text-green-400 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">LangChain</span>
-                </div>
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fas fa-bolt text-4xl text-gray-400 group-hover:text-yellow-500 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">PySpark</span>
-                </div>
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fab fa-git-alt text-4xl text-gray-400 group-hover:text-red-500 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">Git</span>
-                </div>
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fas fa-fire text-4xl text-gray-400 group-hover:text-orange-500 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">PyTorch</span>
+            <div class="reveal grid lg:grid-cols-[250px_minmax(0,1fr)] gap-6 lg:gap-8">
+                <div role="tablist" aria-label="Roles" class="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 -mx-1 px-1">
+                    <button role="tab" id="tab-corpay" aria-controls="panel-corpay" aria-selected="true" class="tab"><span class="block font-semibold">Hexaware · Corpay</span><span class="block font-mono text-xs opacity-70 mt-0.5">2026 – now</span></button>
+                    <button role="tab" id="tab-dexian" aria-controls="panel-dexian" aria-selected="false" tabindex="-1" class="tab"><span class="block font-semibold">Dexian · ASU</span><span class="block font-mono text-xs opacity-70 mt-0.5">2025 – 2026</span></button>
+                    <button role="tab" id="tab-pux" aria-controls="panel-pux" aria-selected="false" tabindex="-1" class="tab"><span class="block font-semibold">Predictive UX</span><span class="block font-mono text-xs opacity-70 mt-0.5">2025 – 2026</span></button>
+                    <button role="tab" id="tab-asu" aria-controls="panel-asu" aria-selected="false" tabindex="-1" class="tab"><span class="block font-semibold">ASU Enterprise Tech</span><span class="block font-mono text-xs opacity-70 mt-0.5">2024 – 2025</span></button>
+                    <button role="tab" id="tab-tcs" aria-controls="panel-tcs" aria-selected="false" tabindex="-1" class="tab"><span class="block font-semibold">Tata Consultancy</span><span class="block font-mono text-xs opacity-70 mt-0.5">2021 – 2023</span></button>
+                    <button role="tab" id="tab-tcsi" aria-controls="panel-tcsi" aria-selected="false" tabindex="-1" class="tab"><span class="block font-semibold">TCS Research Intern</span><span class="block font-mono text-xs opacity-70 mt-0.5">2021</span></button>
                 </div>
 
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fas fa-layer-group text-4xl text-gray-400 group-hover:text-pink-500 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">Vector Databases</span>
-                </div>
-
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fas fa-diagram-project text-4xl text-gray-400 group-hover:text-orange-400 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">LangGraph</span>
-                </div>
-
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fas fa-people-group text-4xl text-gray-400 group-hover:text-red-400 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">CrewAI</span>
-                </div>
-
-                <div class="glass-card p-4 rounded-lg flex flex-col items-center justify-center gap-3 hover:border-indigo-500/50 group cursor-default">
-                    <i class="fas fa-magnifying-glass-chart text-4xl text-gray-400 group-hover:text-green-400 transition-colors"></i>
-                    <span class="text-sm font-medium text-gray-300">RAG Pipelines</span>
-</div>
-            </div>
-        </section>
-
-        <section id="experience" class="py-20 px-8 lg:px-20 scroll-reveal section-gradient-blue">
-            <div class="mesh-background"></div>
-            <h2 class="text-3xl font-bold text-white mb-12 flex items-center relative z-10">
-                <span class="text-gradient mr-3">03.</span> Experience
-                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
-            </h2>
-            <div class="relative timeline-line space-y-12 pl-2">
-                
-                <div class="relative pl-12 group scroll-reveal">
-                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
-                    <div class="glass-card p-8 rounded-xl">
-                        <div class="flex flex-col sm:flex-row justify-between mb-4">
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold text-white">AI Engineer</h3>
-                                <p class="text-indigo-400">Dexian LLC - Arizona State University (Client)</p>
+                <div class="glass-card spot rounded-2xl p-6 sm:p-9 min-h-[420px]">
+                    <!-- Corpay -->
+                    <article role="tabpanel" id="panel-corpay" aria-labelledby="tab-corpay" class="tabpanel" tabindex="0">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Senior Software Engineer, Generative AI</h3>
+                                <p class="text-indigo-400 mt-1">Hexaware Technologies · Client: Corpay · Atlanta, GA</p>
                             </div>
-                            <span class="text-sm text-gray-400 font-mono mt-2 sm:mt-0">May 2025 - Present</span>
+                            <span class="font-mono text-sm text-gray-400 whitespace-nowrap">Aug 2026 – Present</span>
                         </div>
-                        <ul class="list-disc list-outside ml-4 text-gray-400 space-y-2 text-sm md:text-base text-left">
+                        <div class="grid grid-cols-2 gap-3 mb-7">
+                            <div class="impact"><strong class="text-gradient">24</strong><span class="text-sm text-gray-400">MCP tools in the Corpay Complete AI Connector</span></div>
+                            <div class="impact"><strong class="text-gradient">230+</strong><span class="text-sm text-gray-400">new tests behind LLM data governance</span></div>
+                        </div>
+                        <ul class="bullets space-y-3 text-gray-300 leading-relaxed">
+                            <li>Architected a secure, cloud-native MCP server that lets enterprise AI agents issue Comdata virtual cards through a standardized <code class="font-mono text-sm text-indigo-300">create-virtual-card</code> tool.</li>
+                            <li>Major contributor to the Corpay Complete AI Connector, a multi-tenant MCP data-access layer that gives ChatGPT and Claude governed access to accounts-payable data through 24 tools.</li>
+                            <li>Built observability as code with Terraform and Datadog, including sensitive-data scanning that keeps PII and credentials out of logs.</li>
+                            <li>Hardened LLM data governance so internal details in tool errors never reach model context, backed by 230+ new tests.</li>
+                            <li>Re-engineered expense-report workflows as atomic PostgreSQL transactions in Ruby on Rails.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-7"><span class="chip">MCP</span><span class="chip">Terraform</span><span class="chip">Datadog</span><span class="chip">PostgreSQL</span><span class="chip">Ruby on Rails</span></div>
+                    </article>
+
+                    <!-- Dexian -->
+                    <article role="tabpanel" id="panel-dexian" aria-labelledby="tab-dexian" class="tabpanel" tabindex="0">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">AI Engineer</h3>
+                                <p class="text-indigo-400 mt-1">Dexian LLC · Client: Arizona State University</p>
+                            </div>
+                            <span class="font-mono text-sm text-gray-400 whitespace-nowrap">May 2025 – Aug 2026</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+                            <div class="impact"><strong class="text-gradient">92%</strong><span class="text-sm text-gray-400">faster platform load, 2s to 150ms</span></div>
+                            <div class="impact"><strong class="text-gradient">15,000+</strong><span class="text-sm text-gray-400">Canvas courses re-indexed reliably</span></div>
+                            <div class="impact"><strong class="text-gradient">10,000+</strong><span class="text-sm text-gray-400">daily LLM transactions screened</span></div>
+                        </div>
+                        <ul class="bullets space-y-3 text-gray-300 leading-relaxed">
                             <li>Evaluated ChatGPT and Claude artifact-generation strategies, identifying patch-based updates as optimal; built a versioned artifact framework using Claude-style incremental patching, eliminating full-code regeneration during iterative web-app edits.</li>
-                            <li>Engineered dynamic conversation-history truncation, intelligently prioritizing 60% recent context and summarizing older turns to prevent token overflow across varied LLM context windows.</li>
+                            <li>Engineered dynamic conversation-history truncation, prioritizing 60% recent context and summarizing older turns to prevent token overflow across varied LLM context windows.</li>
                             <li>Built a configurable web-crawling Lambda API that scraped sites N levels deep, parsed PDFs, and indexed content into OpenSearch while reducing redundant crawls through a 7-day DynamoDB cache.</li>
                             <li>Orchestrated Canvas LMS syllabus synchronization with an SQS FIFO-driven Lambda, sequentially processing course events to eliminate duplicate sync failures and reliably re-index documents across 15,000+ courses.</li>
-                            <li>Reduced platform load time by 92% (2s to 150ms) by eliminating runtime DynamoDB lookups with in-memory JSON configurations for faster, lower-latency execution.</li>
+                            <li>Reduced platform load time by 92% (2s to 150ms) by replacing runtime DynamoDB lookups with in-memory JSON configurations.</li>
                             <li>Integrated a serverless LLM safety guardrail on AWS Lambda to detect prompt injection and jailbreak attempts across 10,000+ daily LLM transactions, using Meta PromptGuard-86M.</li>
                         </ul>
-                    </div>
-                </div>
+                        <div class="flex flex-wrap gap-2 mt-7"><span class="chip">AWS Lambda</span><span class="chip">SQS FIFO</span><span class="chip">DynamoDB</span><span class="chip">OpenSearch</span><span class="chip">PromptGuard</span></div>
+                    </article>
 
-                <div class="relative pl-12 group scroll-reveal">
-                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
-                    <div class="glass-card p-8 rounded-xl">
-                        <div class="flex flex-col sm:flex-row justify-between mb-4">
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold text-white">AI Engineer (Contract)</h3>
-                                <p class="text-indigo-400">Predictive UX</p>
+                    <!-- Predictive UX -->
+                    <article role="tabpanel" id="panel-pux" aria-labelledby="tab-pux" class="tabpanel" tabindex="0">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">AI Engineer (Contract)</h3>
+                                <p class="text-indigo-400 mt-1">Predictive UX</p>
                             </div>
-                            <span class="text-sm text-gray-400 font-mono mt-2 sm:mt-0">Nov 2025 - Feb 2026</span>
+                            <span class="font-mono text-sm text-gray-400 whitespace-nowrap">Nov 2025 – Feb 2026</span>
                         </div>
-                        <ul class="list-disc list-outside ml-4 text-gray-400 space-y-2 text-sm md:text-base text-left">
-                            <li>Engineered a production-grade AI skills extraction API leveraging prompt engineering & RAG for O*NET Top-K semantic mapping.</li>
-                            <li>Validated Skills Extraction API achieving 87%+ precision, 84%+ recall, & 92% skill observability, boosting verifiable credential reliability.</li>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+                            <div class="impact"><strong class="text-gradient">87%+</strong><span class="text-sm text-gray-400">precision on skills extraction</span></div>
+                            <div class="impact"><strong class="text-gradient">84%+</strong><span class="text-sm text-gray-400">recall on skills extraction</span></div>
+                            <div class="impact"><strong class="text-gradient">92%</strong><span class="text-sm text-gray-400">skill observability</span></div>
+                        </div>
+                        <ul class="bullets space-y-3 text-gray-300 leading-relaxed">
+                            <li>Engineered a production-grade AI skills extraction API using prompt engineering and RAG for O*NET Top-K semantic mapping.</li>
+                            <li>Validated the Skills Extraction API at 87%+ precision, 84%+ recall and 92% skill observability, improving verifiable credential reliability.</li>
                         </ul>
-                    </div>
-                </div>
+                        <div class="flex flex-wrap gap-2 mt-7"><span class="chip">RAG</span><span class="chip">Prompt Engineering</span><span class="chip">O*NET</span></div>
+                    </article>
 
-                <div class="relative pl-12 group scroll-reveal">
-                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
-                    <div class="glass-card p-8 rounded-xl">
-                        <div class="flex flex-col sm:flex-row justify-between mb-4">
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold text-white">AI Full Stack Developer</h3>
-                                <p class="text-indigo-400">Enterprise Technology at ASU</p>
+                    <!-- ASU -->
+                    <article role="tabpanel" id="panel-asu" aria-labelledby="tab-asu" class="tabpanel" tabindex="0">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">AI Full Stack Developer</h3>
+                                <p class="text-indigo-400 mt-1">Enterprise Technology at Arizona State University</p>
                             </div>
-                            <span class="text-sm text-gray-400 font-mono mt-2 sm:mt-0">Aug 2024 - May 2025</span>
+                            <span class="font-mono text-sm text-gray-400 whitespace-nowrap">Aug 2024 – May 2025</span>
                         </div>
-                        <ul class="list-disc list-outside ml-4 text-gray-400 space-y-2 text-sm md:text-base text-left">
-                            <li>Reduced AWS Lambda compute time and processing costs by 95% by replacing LangChain chunking with Semchunk, batching LLM embedding requests, and expanding document ingestion from PDF, DOCX, and TXT to 20+ file formats using Unstructured.</li>
-                            <li>Automated large-scale Canvas data onboarding by building an ingestion API that indexed 23,000+ course projects into Open Search.</li>
-                            <li>Engineered Jenkins-based CI/CD to build, test, Dockerize apps, publish images to ECR, and automate AWS Lambda deployments.</li>
-                            <li>Implemented cloud infrastructure using Terraform to provision and manage AWS Services.</li>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+                            <div class="impact"><strong class="text-gradient">95%</strong><span class="text-sm text-gray-400">lower Lambda compute time and cost</span></div>
+                            <div class="impact"><strong class="text-gradient">23,000+</strong><span class="text-sm text-gray-400">course projects indexed</span></div>
+                            <div class="impact"><strong class="text-gradient">20+</strong><span class="text-sm text-gray-400">file formats ingested</span></div>
+                        </div>
+                        <ul class="bullets space-y-3 text-gray-300 leading-relaxed">
+                            <li>Reduced AWS Lambda compute time and processing costs by 95% by replacing LangChain chunking with Semchunk, batching LLM embedding requests, and expanding ingestion from PDF, DOCX and TXT to 20+ file formats with Unstructured.</li>
+                            <li>Automated large-scale Canvas data onboarding with an ingestion API that indexed 23,000+ course projects into OpenSearch.</li>
+                            <li>Engineered Jenkins-based CI/CD to build, test and Dockerize apps, publish images to ECR, and automate AWS Lambda deployments.</li>
+                            <li>Provisioned and managed AWS infrastructure with Terraform.</li>
                         </ul>
-                    </div>
-                </div>
+                        <div class="flex flex-wrap gap-2 mt-7"><span class="chip">Semchunk</span><span class="chip">Unstructured</span><span class="chip">OpenSearch</span><span class="chip">Jenkins</span><span class="chip">Terraform</span></div>
+                    </article>
 
-                <div class="relative pl-12 group scroll-reveal">
-                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
-                    <div class="glass-card p-8 rounded-xl">
-                        <div class="flex flex-col sm:flex-row justify-between mb-4">
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold text-white">Systems Engineer (ML Developer)</h3>
-                                <p class="text-indigo-400">Tata Consultancy Services - TechBU, Digital Research & Innovation</p>
+                    <!-- TCS -->
+                    <article role="tabpanel" id="panel-tcs" aria-labelledby="tab-tcs" class="tabpanel" tabindex="0">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Systems Engineer (ML Developer)</h3>
+                                <p class="text-indigo-400 mt-1">Tata Consultancy Services · TechBU, Digital Research &amp; Innovation</p>
                             </div>
-                            <span class="text-sm text-gray-400 font-mono mt-2 sm:mt-0">Aug 2021 - Aug 2023</span>
+                            <span class="font-mono text-sm text-gray-400 whitespace-nowrap">Aug 2021 – Aug 2023</span>
                         </div>
-                        <ul class="list-disc list-outside ml-4 text-gray-400 space-y-2 text-sm md:text-base text-left">
-                            <li>Engineered core components for a domain-specific search engine (Cognitive Product Support), enhanced search accuracy by 30%.</li>
-                            <li>Crafted Data Lens, a component for training custom NER models, achieving 80% - 90% accuracy.</li>
-                            <li>Developed and demonstrated GPT-powered conversational bots using prompt engineering, supporting over 5,000 daily user interactions.</li>
-                            <li>Led the development of an automated document digitization pipeline using AWS Textract for OCR processing, reducing manual efforts.</li>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+                            <div class="impact"><strong class="text-gradient">30%</strong><span class="text-sm text-gray-400">better search accuracy</span></div>
+                            <div class="impact"><strong class="text-gradient">5,000+</strong><span class="text-sm text-gray-400">daily bot interactions</span></div>
+                            <div class="impact"><strong class="text-gradient">80–90%</strong><span class="text-sm text-gray-400">custom NER model accuracy</span></div>
+                        </div>
+                        <ul class="bullets space-y-3 text-gray-300 leading-relaxed">
+                            <li>Engineered core components of a domain-specific search engine (Cognitive Product Support), improving search accuracy by 30%.</li>
+                            <li>Built Data Lens, a component for training custom NER models, reaching 80–90% accuracy.</li>
+                            <li>Developed and demonstrated GPT-powered conversational bots using prompt engineering, supporting 5,000+ daily user interactions.</li>
+                            <li>Led an automated document digitization pipeline using AWS Textract for OCR, reducing manual effort.</li>
                         </ul>
-                    </div>
-                </div>
+                        <div class="flex flex-wrap gap-2 mt-7"><span class="chip">NLP</span><span class="chip">NER</span><span class="chip">GPT</span><span class="chip">AWS Textract</span></div>
+                    </article>
 
-                 <div class="relative pl-12 group scroll-reveal">
-                    <div class="absolute left-[13px] top-2 w-4 h-4 rounded-full bg-gray-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors z-10"></div>
-                    <div class="glass-card p-8 rounded-xl">
-                        <div class="flex flex-col sm:flex-row justify-between mb-4">
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold text-white">ML Research Project Intern</h3>
-                                <p class="text-indigo-400">Tata Consultancy Services Limited</p>
+                    <!-- TCS intern -->
+                    <article role="tabpanel" id="panel-tcsi" aria-labelledby="tab-tcsi" class="tabpanel" tabindex="0">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">ML Research Project Intern</h3>
+                                <p class="text-indigo-400 mt-1">Tata Consultancy Services</p>
                             </div>
-                            <span class="text-sm text-gray-400 font-mono mt-2 sm:mt-0">Jan 2021 - Aug 2021</span>
+                            <span class="font-mono text-sm text-gray-400 whitespace-nowrap">Jan 2021 – Aug 2021</span>
                         </div>
-                        <ul class="list-disc list-outside ml-4 text-gray-400 space-y-2 text-sm md:text-base text-left">
-                            <li>Improved intrusion detection performance by 6% using data refinement and ensemble learning (Random Forest, XGBoost) techniques.</li>
-                            <li>Achieved a Top-5 global rank in the NetML-2020 challenge and presented research findings at ICAIIC 2022.</li>
-                            <li>Orchestrated end-to-end ML workflow in Django, showcasing strong machine learning engineering and deployment practices.</li>
+                        <div class="grid grid-cols-2 gap-3 mb-7">
+                            <div class="impact"><strong class="text-gradient">Top 5</strong><span class="text-sm text-gray-400">global rank, NetML-2020 challenge</span></div>
+                            <div class="impact"><strong class="text-gradient">+6%</strong><span class="text-sm text-gray-400">intrusion detection performance</span></div>
+                        </div>
+                        <ul class="bullets space-y-3 text-gray-300 leading-relaxed">
+                            <li>Improved intrusion detection performance by 6% through data refinement and ensemble learning (Random Forest, XGBoost).</li>
+                            <li>Achieved a Top-5 global rank in the NetML-2020 challenge and presented the research at ICAIIC 2022.</li>
+                            <li>Built the end-to-end ML workflow in Django.</li>
                         </ul>
-                    </div>
+                        <div class="flex flex-wrap gap-2 mt-7"><span class="chip">Random Forest</span><span class="chip">XGBoost</span><span class="chip">Django</span></div>
+                    </article>
                 </div>
-
             </div>
         </section>
 
-        <section id="projects" class="py-20 px-8 lg:px-20 bg-black/20 scroll-reveal section-gradient-pink">
-            <div class="mesh-background"></div>
-            <h2 class="text-3xl font-bold text-white mb-12 flex items-center relative z-10">
-                <span class="text-gradient mr-3">04.</span> Projects
-                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
-            </h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <div class="glass-card rounded-xl overflow-hidden group tilt-card scroll-reveal">
-                    <div class="h-56 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all z-10"></div>
-                        <img src="src/ai_resume_anlayzer.png" alt="Resume Analyzer" class="w-full h-full object-cover object-center transform group-hover:scale-110 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors text-left">AI Resume Analyzer</h3>
-                        <p class="text-gray-400 text-sm mb-4 text-left">AWS-powered analyzer using Bedrock LLM, API Gateway, and Lambda to assess job fit and skill gaps.</p>
-                        <div class="flex items-center space-x-4">
-                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">AWS Bedrock</span>
-                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">Lambda</span>
-                        </div>
-                        <a href="https://github.com/Ajaytherala/AI-Resume-Analyzer" target="_blank" class="inline-block mt-4 text-white hover:text-indigo-400 transition-colors"><i class="fab fa-github mr-1"></i> View Code</a>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-xl overflow-hidden group tilt-card scroll-reveal">
-                    <div class="h-56 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all z-10"></div>
-                        <img src="src/big_data_analysis.png" alt="Yelp Dataset" class="w-full h-full object-cover object-center transform group-hover:scale-110 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors text-left">Yelp Dataset Analysis</h3>
-                        <p class="text-gray-400 text-sm mb-4 text-left">Scalable ETL and data transformation using PySpark and Spark SQL on massive datasets.</p>
-                        <div class="flex items-center space-x-4">
-                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">PySpark</span>
-                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">Big Data</span>
-                        </div>
-                        <a href="https://github.com/Ajaytherala/Analysis-of-Yelp-Dataset" target="_blank" class="inline-block mt-4 text-white hover:text-indigo-400 transition-colors"><i class="fab fa-github mr-1"></i> View Code</a>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-xl overflow-hidden group tilt-card scroll-reveal">
-                    <div class="h-56 overflow-hidden relative">
-                         <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all z-10"></div>
-                        <img src="src/analyzing_hallucinations.jpg" alt="Hallucinations" class="w-full h-full object-cover object-center transform group-hover:scale-110 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors text-left">LLM Hallucination Analysis</h3>
-                        <p class="text-gray-400 text-sm mb-4 text-left">Benchmarked MLLMs across VQAv2/CLEVR datasets to identify robustness gaps in reasoning.</p>
-                        <div class="flex items-center space-x-4">
-                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">NLP</span>
-                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">Research</span>
-                        </div>
-                         <a href="https://github.com/shamanthak-hegde/CSE576-NLP" target="_blank" class="inline-block mt-4 text-white hover:text-indigo-400 transition-colors"><i class="fab fa-github mr-1"></i> View Code</a>
-                    </div>
-                </div>
-
-                 <div class="glass-card rounded-xl overflow-hidden group tilt-card scroll-reveal">
-                    <div class="h-56 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-all z-10"></div>
-                        <div class="w-full h-full bg-gradient-to-br from-indigo-900 to-purple-900 flex items-center justify-center">
-                            <i class="fas fa-chart-line text-6xl text-indigo-300"></i>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors text-left">EEG Signal Analysis - Volunteer Research</h3>
-                        <p class="text-gray-400 text-sm mb-4 text-left">Analyzed GBs of EEG signals, physiological and sensor data from 32 participants using statistical modeling & visualization.</p>
-                        <div class="flex items-center space-x-4">
-                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">Data Analysis</span>
-                            <span class="text-xs font-mono text-indigo-300 bg-indigo-900/30 px-2 py-1 rounded">Research</span>
-                        </div>
-                    </div>
-                </div>
-
+        <!-- ============ PROJECTS ============ -->
+        <section id="projects" class="section">
+            <div class="reveal mb-12">
+                <p class="eyebrow mb-3">02 / Projects</p>
+                <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Things I've built</h2>
             </div>
-        </section>
+            <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
 
-        <section id="publications" class="py-20 px-8 lg:px-20 scroll-reveal section-gradient-indigo">
-            <div class="mesh-background"></div>
-             <h2 class="text-3xl font-bold text-white mb-12 flex items-center relative z-10">
-                <span class="text-gradient mr-3">05.</span> Publications
-                <span class="h-px bg-gray-700 flex-1 ml-6"></span>
-            </h2>
-            <div class="space-y-6">
-                <a href="https://ieeexplore.ieee.org/document/10677899" target="_blank" class="block glass-card p-6 rounded-xl hover:border-indigo-500 transition-all group scroll-reveal">
-                    <div class="flex justify-between items-center">
-                        <h3 class="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors text-left">Evaluating Multimodal Large Language Models</h3>
-                        <i class="fas fa-external-link-alt text-gray-500 group-hover:text-white"></i>
+                <article class="glass-card spot rounded-2xl overflow-hidden group tilt-card reveal flex flex-col">
+                    <div class="h-48 relative overflow-hidden">
+                        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" class="w-full h-full group-hover:scale-105 transition-transform duration-700" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="bs-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset=".65" stop-color="#3b0764"/><stop offset="1" stop-color="#6b21a8"/></linearGradient>
+                                <radialGradient id="bs-glow"><stop offset="0" stop-color="#fde68a" stop-opacity=".5"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+                                <radialGradient id="bs-bookglow"><stop offset="0" stop-color="#a5b4fc" stop-opacity=".55"/><stop offset="1" stop-color="#a5b4fc" stop-opacity="0"/></radialGradient>
+                                <linearGradient id="bs-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#c7d2fe"/></linearGradient>
+                                <mask id="bs-moon"><circle cx="322" cy="50" r="22" fill="#fff"/><circle cx="332" cy="42" r="19" fill="#000"/></mask>
+                            </defs>
+                            <rect x="-200" y="-100" width="800" height="400" fill="url(#bs-bg)"/>
+                            <g fill="#fff">
+                                <circle class="pv-twinkle" cx="40" cy="30" r="1.6"/><circle class="pv-twinkle" style="animation-delay:.6s" cx="120" cy="22" r="1.2"/>
+                                <circle class="pv-twinkle" style="animation-delay:1.2s" cx="170" cy="48" r="1.8"/><circle class="pv-twinkle" style="animation-delay:.3s" cx="250" cy="24" r="1.3"/>
+                                <circle class="pv-twinkle" style="animation-delay:1.8s" cx="372" cy="96" r="1.5"/><circle class="pv-twinkle" style="animation-delay:.9s" cx="24" cy="92" r="1.2"/>
+                                <circle class="pv-twinkle" style="animation-delay:2.2s" cx="268" cy="80" r="1.1"/><circle class="pv-twinkle" style="animation-delay:1.5s" cx="352" cy="140" r="1.3"/>
+                            </g>
+                            <circle cx="322" cy="50" r="62" fill="url(#bs-glow)"/>
+                            <circle cx="322" cy="50" r="22" fill="#fde68a" mask="url(#bs-moon)"/>
+                            <path d="M-200 182 L0 172 Q90 146 200 168 T400 158 L600 150 V300 H-200Z" fill="#1e1b4b" opacity=".85"/>
+                            <g class="pv-float">
+                                <rect x="44" y="56" width="74" height="48" rx="8" fill="#1e1b4b" fill-opacity=".7" stroke="#c4b5fd" stroke-width="1.5"/>
+                                <path d="M75 70 L91 80 L75 90 Z" fill="#c4b5fd"/>
+                                <g fill="#c4b5fd" opacity=".6"><rect x="50" y="59" width="4" height="3" rx="1"/><rect x="58" y="59" width="4" height="3" rx="1"/><rect x="50" y="98" width="4" height="3" rx="1"/><rect x="58" y="98" width="4" height="3" rx="1"/><rect x="104" y="59" width="4" height="3" rx="1"/><rect x="104" y="98" width="4" height="3" rx="1"/></g>
+                            </g>
+                            <path class="pv-dash" d="M186 122 Q150 100 122 92" fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-linecap="round"/>
+                            <path class="pv-dash" d="M214 120 Q258 76 300 62" fill="none" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round"/>
+                            <ellipse cx="200" cy="146" rx="90" ry="36" fill="url(#bs-bookglow)"/>
+                            <path d="M200 124 C180 113 150 111 128 117 V166 C150 160 180 162 200 172 Z" fill="url(#bs-page)"/>
+                            <path d="M200 124 C220 113 250 111 272 117 V166 C250 160 220 162 200 172 Z" fill="url(#bs-page)"/>
+                            <path d="M200 124 V172" stroke="#818cf8" stroke-width="1.2"/>
+                            <g stroke="#818cf8" stroke-width="1.6" stroke-linecap="round" opacity=".55">
+                                <path d="M140 128 Q165 125 188 132"/><path d="M140 138 Q165 135 188 142"/><path d="M140 148 Q160 146 178 150"/>
+                                <path d="M212 132 Q235 125 260 128"/><path d="M212 142 Q235 135 260 138"/><path d="M222 150 Q240 146 260 148"/>
+                            </g>
+                        </svg>
+                        <span class="absolute top-4 left-4 font-mono text-xs text-amber-200 bg-black/50 border border-amber-300/30 px-2 py-1 rounded">In development</span>
                     </div>
-                    <p class="text-gray-400 text-sm mt-2 text-left">2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)</p>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">Bedtime Stories Studio</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">Multi-agent pipeline that turns a story title into a Telugu bedtime video. A reviewer agent can send drafts back, and a cost ledger refuses any call past the budget.</p>
+                        <div class="flex flex-wrap gap-2 mb-5"><span class="chip">Claude agents</span><span class="chip">Python</span><span class="chip">FFmpeg</span></div>
+                        <a href="https://github.com/Ajaytherala/bedtime-stories-studio" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 text-white hover:text-indigo-300 transition-colors font-semibold"><i class="fab fa-github"></i> View code <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i></a>
+                    </div>
+                </article>
+
+                <article class="glass-card spot rounded-2xl overflow-hidden group tilt-card reveal flex flex-col">
+                    <div class="h-48 relative overflow-hidden">
+                        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" class="w-full h-full group-hover:scale-105 transition-transform duration-700" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="ra-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1628"/><stop offset="1" stop-color="#0e2a3a"/></linearGradient>
+                                <pattern id="ra-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
+                                <linearGradient id="ra-hex" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+                                <linearGradient id="ra-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".5" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+                                <clipPath id="ra-doc"><rect x="38" y="44" width="84" height="116" rx="8"/></clipPath>
+                            </defs>
+                            <rect x="-200" y="-100" width="800" height="400" fill="url(#ra-bg)"/><rect x="-200" y="-100" width="800" height="400" fill="url(#ra-grid)"/>
+                            <rect x="52" y="32" width="84" height="116" rx="8" fill="#111c2e" stroke="#334155" transform="rotate(6 94 90)"/>
+                            <rect x="38" y="44" width="84" height="116" rx="8" fill="#0f172a" stroke="#475569"/>
+                            <circle cx="56" cy="62" r="8" fill="#334155"/>
+                            <g stroke-linecap="round" stroke-width="4"><path d="M70 58 H106" stroke="#94a3b8"/><path d="M70 67 H94" stroke="#475569"/></g>
+                            <g stroke="#334155" stroke-width="3.5" stroke-linecap="round"><path d="M50 86 H110"/><path d="M50 96 H102"/><path d="M50 106 H108"/><path d="M50 122 H98"/><path d="M50 132 H110"/><path d="M50 142 H90"/></g>
+                            <g clip-path="url(#ra-doc)"><rect class="pv-scan" x="38" y="44" width="84" height="22" fill="url(#ra-scan)"/></g>
+                            <path class="pv-dash" d="M126 100 H166" stroke="#22d3ee" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path class="pv-dash" d="M234 100 H264" stroke="#a855f7" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <polygon points="200,66 229,83 229,117 200,134 171,117 171,83" fill="url(#ra-hex)"/>
+                            <polygon points="200,66 229,83 229,117 200,134 171,117 171,83" fill="none" stroke="#c4b5fd" stroke-opacity=".5" stroke-width="6" class="pv-twinkle"/>
+                            <path d="M200 84 L204 96 L216 100 L204 104 L200 116 L196 104 L184 100 L196 96 Z" fill="#fff"/>
+                            <circle cx="310" cy="84" r="32" fill="none" stroke="#1e293b" stroke-width="8"/>
+                            <circle class="pv-gauge" cx="310" cy="84" r="32" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" transform="rotate(-90 310 84)"/>
+                            <path d="M297 85 L306 94 L323 76" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <g stroke-linecap="round">
+                                <circle cx="282" cy="140" r="5" fill="#34d399"/><path d="M294 140 H342" stroke="#334155" stroke-width="4"/>
+                                <circle cx="282" cy="156" r="5" fill="#34d399"/><path d="M294 156 H332" stroke="#334155" stroke-width="4"/>
+                                <circle cx="282" cy="172" r="5" fill="#fbbf24"/><path d="M294 172 H338" stroke="#334155" stroke-width="4"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">AI Resume Analyzer</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">AWS-powered analyzer that uses a Bedrock LLM behind API Gateway and Lambda to assess job fit and skill gaps.</p>
+                        <div class="flex flex-wrap gap-2 mb-5"><span class="chip">AWS Bedrock</span><span class="chip">Lambda</span><span class="chip">API Gateway</span></div>
+                        <a href="https://github.com/Ajaytherala/AI-Resume-Analyzer" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 text-white hover:text-indigo-300 transition-colors font-semibold"><i class="fab fa-github"></i> View code <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i></a>
+                    </div>
+                </article>
+
+                <article class="glass-card spot rounded-2xl overflow-hidden group tilt-card reveal flex flex-col">
+                    <div class="h-48 relative overflow-hidden">
+                        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" class="w-full h-full group-hover:scale-105 transition-transform duration-700" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="hl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a0b1e"/><stop offset="1" stop-color="#3f0d2e"/></linearGradient>
+                                <radialGradient id="hl-floor" cx=".5" cy=".6"><stop offset="0" stop-color="#374151"/><stop offset="1" stop-color="#111827"/></radialGradient>
+                                <radialGradient id="hl-sphere" cx=".35" cy=".3"><stop offset="0" stop-color="#bfdbfe"/><stop offset=".45" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient>
+                                <linearGradient id="hl-cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#065f46"/><stop offset=".5" stop-color="#34d399"/><stop offset="1" stop-color="#065f46"/></linearGradient>
+                            </defs>
+                            <rect x="-200" y="-100" width="800" height="400" fill="url(#hl-bg)"/>
+                            <rect x="28" y="28" width="190" height="144" rx="10" fill="url(#hl-floor)" stroke="#6b7280" stroke-opacity=".6"/>
+                            <ellipse cx="110" cy="148" rx="28" ry="5" fill="#000" opacity=".35"/>
+                            <polygon points="88,110 110,98 132,110 110,122" fill="#f87171"/>
+                            <polygon points="88,110 110,122 110,148 88,136" fill="#b91c1c"/>
+                            <polygon points="132,110 110,122 110,148 132,136" fill="#dc2626"/>
+                            <ellipse cx="72" cy="150" rx="16" ry="4" fill="#000" opacity=".35"/>
+                            <circle cx="70" cy="132" r="18" fill="url(#hl-sphere)"/>
+                            <ellipse cx="160" cy="146" rx="16" ry="4" fill="#000" opacity=".35"/>
+                            <rect x="146" y="108" width="28" height="36" fill="url(#hl-cyl)"/>
+                            <ellipse cx="160" cy="144" rx="14" ry="5" fill="#047857"/>
+                            <ellipse cx="160" cy="108" rx="14" ry="5" fill="#6ee7b7"/>
+                            <g class="pv-twinkle" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 3">
+                                <polygon points="168,58 186,48 204,58 186,68"/><polygon points="168,58 186,68 186,90 168,80"/><polygon points="204,58 186,68 186,90 204,80"/>
+                            </g>
+                            <path class="pv-dash" d="M206 64 Q228 88 244 108" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <rect x="236" y="34" width="140" height="38" rx="12" fill="#1f2937" stroke="#4b5563"/>
+                            <g stroke="#9ca3af" stroke-width="4" stroke-linecap="round"><path d="M250 48 H330"/><path d="M250 58 H300"/></g>
+                            <text x="350" y="61" font-family="Outfit, sans-serif" font-weight="700" font-size="22" fill="#c4b5fd">?</text>
+                            <rect x="244" y="96" width="140" height="54" rx="12" fill="#312e81" stroke="#818cf8" stroke-opacity=".6"/>
+                            <g stroke="#c7d2fe" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M258 112 H352"/><path d="M258 123 H336"/><path d="M258 134 H318"/></g>
+                            <g class="pv-float"><circle cx="380" cy="98" r="13" fill="#f59e0b"/><path d="M380 91 V100" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/><circle cx="380" cy="105" r="1.8" fill="#1f2937"/></g>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">LLM Hallucination Analysis</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">Benchmarked multimodal LLMs on VQAv2 and CLEVR to find robustness gaps in reasoning.</p>
+                        <div class="flex flex-wrap gap-2 mb-5"><span class="chip">Multimodal LLMs</span><span class="chip">NLP</span><span class="chip">Research</span></div>
+                        <a href="https://github.com/shamanthak-hegde/CSE576-NLP" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 text-white hover:text-indigo-300 transition-colors font-semibold"><i class="fab fa-github"></i> View code <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i></a>
+                    </div>
+                </article>
+
+                <article class="glass-card spot rounded-2xl overflow-hidden group tilt-card reveal flex flex-col">
+                    <div class="h-48 relative overflow-hidden">
+                        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" class="w-full h-full group-hover:scale-105 transition-transform duration-700" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="yp-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1009"/><stop offset="1" stop-color="#3a1408"/></linearGradient>
+                                <pattern id="yp-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
+                                <linearGradient id="yp-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+                                <linearGradient id="yp-half"><stop offset=".5" stop-color="#fbbf24"/><stop offset=".5" stop-color="#57534e"/></linearGradient>
+                                <radialGradient id="yp-core"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#c2410c"/></radialGradient>
+                            </defs>
+                            <rect x="-200" y="-100" width="800" height="400" fill="url(#yp-bg)"/><rect x="-200" y="-100" width="800" height="400" fill="url(#yp-grid)"/>
+                            <polygon points="52.0,30.0 54.6,36.4 61.5,36.9 56.3,41.4 57.9,48.1 52.0,44.5 46.1,48.1 47.7,41.4 42.5,36.9 49.4,36.4" fill="#fbbf24"/><polygon points="78.0,30.0 80.6,36.4 87.5,36.9 82.3,41.4 83.9,48.1 78.0,44.5 72.1,48.1 73.7,41.4 68.5,36.9 75.4,36.4" fill="#fbbf24"/><polygon points="104.0,30.0 106.6,36.4 113.5,36.9 108.3,41.4 109.9,48.1 104.0,44.5 98.1,48.1 99.7,41.4 94.5,36.9 101.4,36.4" fill="#fbbf24"/><polygon points="130.0,30.0 132.6,36.4 139.5,36.9 134.3,41.4 135.9,48.1 130.0,44.5 124.1,48.1 125.7,41.4 120.5,36.9 127.4,36.4" fill="#fbbf24"/><polygon points="156.0,30.0 158.6,36.4 165.5,36.9 160.3,41.4 161.9,48.1 156.0,44.5 150.1,48.1 151.7,41.4 146.5,36.9 153.4,36.4" fill="url(#yp-half)"/>
+                            <path d="M40 170 H196" stroke="#78716c" stroke-width="1.5"/>
+                            <rect class="pv-grow" style="animation-delay:0.00s" x="48" y="130" width="16" height="40" rx="3" fill="url(#yp-bar)"/><rect class="pv-grow" style="animation-delay:0.25s" x="72" y="108" width="16" height="62" rx="3" fill="url(#yp-bar)"/><rect class="pv-grow" style="animation-delay:0.50s" x="96" y="118" width="16" height="52" rx="3" fill="url(#yp-bar)"/><rect class="pv-grow" style="animation-delay:0.75s" x="120" y="86" width="16" height="84" rx="3" fill="url(#yp-bar)"/><rect class="pv-grow" style="animation-delay:1.00s" x="144" y="100" width="16" height="70" rx="3" fill="url(#yp-bar)"/><rect class="pv-grow" style="animation-delay:1.25s" x="168" y="74" width="16" height="96" rx="3" fill="url(#yp-bar)"/>
+                            <path class="pv-dash" d="M52 118 L80 100 L104 108 L128 80 L152 90 L176 66" fill="none" stroke="#fde68a" stroke-width="2" stroke-linejoin="round"/>
+                            <path class="pv-dash" style="animation-delay:0.0s" d="M300 100 L300.0 48.0" stroke="#fb923c" stroke-opacity=".7" stroke-width="1.5" fill="none"/><path class="pv-dash" style="animation-delay:0.3s" d="M300 100 L349.5 83.9" stroke="#fb923c" stroke-opacity=".7" stroke-width="1.5" fill="none"/><path class="pv-dash" style="animation-delay:0.6s" d="M300 100 L330.6 142.1" stroke="#fb923c" stroke-opacity=".7" stroke-width="1.5" fill="none"/><path class="pv-dash" style="animation-delay:0.9s" d="M300 100 L269.4 142.1" stroke="#fb923c" stroke-opacity=".7" stroke-width="1.5" fill="none"/><path class="pv-dash" style="animation-delay:1.2s" d="M300 100 L250.5 83.9" stroke="#fb923c" stroke-opacity=".7" stroke-width="1.5" fill="none"/>
+                            <circle cx="300.0" cy="48.0" r="11" fill="#1c1917" stroke="#fb923c" stroke-width="1.5"/><rect x="295.0" y="44.0" width="10" height="8" rx="1.5" fill="#fdba74" opacity=".8"/><circle cx="349.5" cy="83.9" r="11" fill="#1c1917" stroke="#fb923c" stroke-width="1.5"/><rect x="344.5" y="79.9" width="10" height="8" rx="1.5" fill="#fdba74" opacity=".8"/><circle cx="330.6" cy="142.1" r="11" fill="#1c1917" stroke="#fb923c" stroke-width="1.5"/><rect x="325.6" y="138.1" width="10" height="8" rx="1.5" fill="#fdba74" opacity=".8"/><circle cx="269.4" cy="142.1" r="11" fill="#1c1917" stroke="#fb923c" stroke-width="1.5"/><rect x="264.4" y="138.1" width="10" height="8" rx="1.5" fill="#fdba74" opacity=".8"/><circle cx="250.5" cy="83.9" r="11" fill="#1c1917" stroke="#fb923c" stroke-width="1.5"/><rect x="245.5" y="79.9" width="10" height="8" rx="1.5" fill="#fdba74" opacity=".8"/>
+                            <circle cx="300" cy="100" r="20" fill="url(#yp-core)" class="pv-twinkle" style="animation-duration:2.5s;opacity:1"/>
+                            <g stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M300 90 V110"/><path d="M291 95 L309 105"/><path d="M291 105 L309 95"/></g>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">Yelp Dataset Analysis</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">Scalable ETL and data transformation with PySpark and Spark SQL on massive datasets.</p>
+                        <div class="flex flex-wrap gap-2 mb-5"><span class="chip">PySpark</span><span class="chip">Spark SQL</span><span class="chip">Big Data</span></div>
+                        <a href="https://github.com/Ajaytherala/Analysis-of-Yelp-Dataset" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 text-white hover:text-indigo-300 transition-colors font-semibold"><i class="fab fa-github"></i> View code <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i></a>
+                    </div>
+                </article>
+
+                <article class="glass-card spot rounded-2xl overflow-hidden group tilt-card reveal flex flex-col">
+                    <div class="h-48 relative overflow-hidden">
+                        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" class="w-full h-full group-hover:scale-105 transition-transform duration-700" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="eg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04121f"/><stop offset="1" stop-color="#0c2748"/></linearGradient>
+                                <pattern id="eg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#22d3ee" stroke-opacity=".06"/></pattern>
+                                <radialGradient id="eg-glow"><stop offset="0" stop-color="#22d3ee" stop-opacity=".3"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+                                <clipPath id="eg-clip"><rect x="150" y="20" width="236" height="160" rx="8"/></clipPath>
+                            </defs>
+                            <rect x="-200" y="-100" width="800" height="400" fill="url(#eg-bg)"/>
+                            <circle cx="80" cy="100" r="70" fill="url(#eg-glow)"/>
+                            <path d="M80 42 L72 52 H88 Z" fill="#0e3a5c" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/>
+                            <ellipse cx="36" cy="100" rx="6" ry="12" fill="#0e3a5c" stroke="#38bdf8" stroke-width="1.5"/>
+                            <ellipse cx="124" cy="100" rx="6" ry="12" fill="#0e3a5c" stroke="#38bdf8" stroke-width="1.5"/>
+                            <circle cx="80" cy="100" r="46" fill="#0b2239" stroke="#38bdf8" stroke-width="1.8"/>
+                            <g stroke="#38bdf8" stroke-opacity=".25" fill="none"><path d="M80 54 V146"/><path d="M34 100 H126"/><ellipse cx="80" cy="100" rx="24" ry="46"/></g>
+                            <circle class="pv-twinkle" style="animation-delay:0.00s" cx="80" cy="62" r="4" fill="#22d3ee"/><circle class="pv-twinkle" style="animation-delay:0.27s" cx="62" cy="74" r="4" fill="#22d3ee"/><circle class="pv-twinkle" style="animation-delay:0.54s" cx="98" cy="74" r="4" fill="#22d3ee"/><circle class="pv-twinkle" style="animation-delay:0.81s" cx="52" cy="98" r="4" fill="#22d3ee"/><circle class="pv-twinkle" style="animation-delay:1.08s" cx="80" cy="92" r="4" fill="#22d3ee"/><circle class="pv-twinkle" style="animation-delay:1.35s" cx="108" cy="98" r="4" fill="#22d3ee"/><circle class="pv-twinkle" style="animation-delay:1.62s" cx="62" cy="122" r="4" fill="#22d3ee"/><circle class="pv-twinkle" style="animation-delay:1.89s" cx="98" cy="122" r="4" fill="#22d3ee"/><circle class="pv-twinkle" style="animation-delay:2.16s" cx="80" cy="116" r="4" fill="#22d3ee"/><circle class="pv-twinkle" style="animation-delay:2.43s" cx="80" cy="138" r="4" fill="#22d3ee"/>
+                            <rect x="150" y="20" width="236" height="160" rx="8" fill="#020b14" fill-opacity=".55" stroke="#1e3a5f"/>
+                            <rect x="150" y="20" width="236" height="160" rx="8" fill="url(#eg-grid)"/>
+                            <g clip-path="url(#eg-clip)"><g transform="translate(150 0)"><path class="pv-wave" style="animation-duration:5.0s" d="M0,52.0 L4,56.5 L8,58.2 L12,57.3 L16,56.3 L20,56.3 L24,55.8 L28,54.0 L32,52.5 L36,53.2 L40,55.1 L44,55.1 L48,52.0 L52,48.0 L56,45.8 L60,45.6 L64,45.7 L68,45.6 L72,47.2 L76,50.9 L80,54.6 L84,55.4 L88,53.7 L92,52.4 L96,53.5 L100,55.4 L104,56.3 L108,56.3 L112,56.9 L116,58.1 L120,57.2 L124,53.3 L128,48.4 L132,45.9 L136,46.4 L140,47.5 L144,47.7 L148,48.0 L152,49.5 L156,51.3 L160,51.2 L164,49.3 L168,48.6 L172,51.0 L176,55.1 L180,57.9 L184,58.4 L188,58.3 L192,58.4 L196,57.4 L200,54.1 L204,50.1 L208,48.5 L212,49.8 L216,51.4 L220,51.0 L224,49.0 L228,47.8 L232,47.8 L236,47.3 L240,46.1 L244,46.2 L248,49.5 L252,54.5 L256,57.8 L260,57.9 L264,56.7 L268,56.2 L272,56.2 L276,55.0 L280,53.0 L284,52.6 L288,54.2 L292,55.5 L296,53.9 L300,49.9 L304,46.6 L308,45.6 L312,45.7 L316,45.6 L320,46.1 L324,48.9 L328,53.0 L332,55.4 L336,54.7 L340,52.8 L344,52.7 L348,54.5 L352,56.0 L356,56.3 L360,56.5 L364,57.6 L368,58.1 L372,55.6 L376,50.7 L380,46.8 L384,45.9 L388,47.1 L392,47.7 L396,47.7 L400,48.6 L404,50.5 L408,51.6 L412,50.3 L416,48.6 L420,49.4 L424,53.1 L428,56.8 L432,58.4 L436,58.3 L440,58.4 L444,58.2 L448,56.0 L452,52.0 L456,48.9 L460,48.9 L464,50.8 L468,51.5 L472,50.0 L476,48.2 L480,47.7 L484,47.7 L488,46.7 L492,45.8 L496,47.5 L500,52.0" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linejoin="round" opacity=".9"/><path class="pv-wave" style="animation-duration:6.3s" d="M0,90.2 L4,87.7 L8,87.5 L12,86.9 L16,85.1 L20,84.1 L24,85.1 L28,85.9 L32,83.2 L36,78.2 L40,75.1 L44,76.4 L48,80.3 L52,83.4 L56,85.6 L60,88.7 L64,92.5 L68,94.0 L72,91.7 L76,88.2 L80,87.6 L84,90.1 L88,92.4 L92,91.8 L96,89.6 L100,88.1 L104,86.6 L108,83.0 L112,77.6 L116,74.4 L120,76.1 L124,80.7 L128,83.9 L132,84.5 L136,84.8 L140,86.4 L144,87.9 L148,87.2 L152,86.1 L156,87.8 L160,92.5 L164,96.5 L168,96.3 L172,92.7 L176,89.2 L180,87.0 L184,84.3 L188,80.4 L192,78.0 L196,79.4 L200,83.1 L204,84.7 L208,82.6 L212,79.9 L216,79.8 L220,81.8 L224,83.6 L228,84.9 L232,87.8 L236,93.1 L240,97.2 L244,96.7 L248,92.5 L252,88.6 L256,87.5 L260,87.4 L264,86.0 L268,84.3 L272,84.4 L276,85.8 L280,85.0 L284,80.8 L288,76.1 L292,75.2 L296,78.3 L300,82.1 L304,84.5 L308,86.9 L312,90.6 L316,93.7 L320,93.3 L324,89.8 L328,87.4 L332,88.6 L336,91.6 L340,92.5 L344,90.8 L348,88.7 L352,87.5 L356,85.2 L360,80.3 L364,75.5 L368,74.7 L372,78.3 L376,82.7 L380,84.4 L384,84.5 L388,85.5 L392,87.4 L396,87.8 L400,86.5 L404,86.4 L408,89.9 L412,94.9 L416,97.0 L420,94.7 L424,90.8 L428,88.0 L432,85.8 L436,82.4 L440,78.8 L444,78.2 L448,81.2 L452,84.3 L456,84.0 L460,81.1 L464,79.5 L468,80.7 L472,82.8 L476,84.2 L480,86.0 L484,90.3 L488,95.6 L492,97.6 L496,94.8 L500,90.2" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linejoin="round" opacity=".9"/><path class="pv-wave" style="animation-duration:7.6s" d="M0,118.3 L4,117.2 L8,116.7 L12,117.2 L16,117.0 L20,115.0 L24,113.3 L28,114.6 L32,118.9 L36,123.1 L40,124.9 L44,125.1 L48,125.6 L52,125.9 L56,124.6 L60,121.7 L64,119.8 L68,120.6 L72,122.7 L76,122.8 L80,120.3 L84,117.3 L88,115.7 L92,114.8 L96,113.3 L100,112.2 L104,113.8 L108,118.0 L112,122.1 L116,123.2 L120,122.1 L124,121.6 L128,122.5 L132,123.3 L136,122.9 L140,122.8 L144,124.4 L148,126.5 L152,126.1 L156,122.3 L160,117.8 L164,115.3 L168,114.9 L172,114.6 L176,114.1 L180,114.8 L184,117.5 L188,120.0 L192,119.8 L196,117.7 L200,116.9 L204,118.9 L208,122.1 L212,124.1 L216,125.0 L220,126.3 L224,127.7 L228,126.9 L232,123.2 L236,118.7 L240,116.8 L244,117.6 L248,118.4 L252,117.8 L256,116.8 L260,116.9 L264,117.3 L268,116.2 L272,113.9 L276,113.5 L280,116.5 L284,121.2 L288,124.3 L292,125.1 L296,125.3 L300,125.9 L304,125.6 L308,123.2 L312,120.4 L316,119.9 L320,121.7 L324,123.2 L328,121.8 L332,118.7 L336,116.3 L340,115.2 L344,114.1 L348,112.6 L352,112.6 L356,115.7 L360,120.3 L364,123.0 L368,122.8 L372,121.7 L376,121.9 L380,123.0 L384,123.2 L388,122.7 L392,123.4 L396,125.5 L400,126.7 L404,124.5 L408,119.9 L412,116.2 L416,115.0 L420,114.8 L424,114.3 L428,114.2 L432,116.0 L436,119.0 L440,120.3 L444,118.8 L448,117.0 L452,117.6 L456,120.5 L460,123.3 L464,124.6 L468,125.5 L472,127.1 L476,127.7 L480,125.3 L484,120.8 L488,117.3 L492,117.0 L496,118.1 L500,118.3" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linejoin="round" opacity=".9"/><path class="pv-wave" style="animation-duration:8.9s" d="M0,150.4 L4,150.9 L8,150.5 L12,151.8 L16,156.7 L20,162.7 L24,165.3 L28,163.3 L32,159.9 L36,158.0 L40,156.8 L44,154.3 L48,151.4 L52,150.9 L56,153.1 L60,154.5 L64,152.1 L68,147.4 L72,144.6 L76,145.3 L80,147.4 L84,148.9 L88,151.1 L92,155.6 L96,160.8 L100,162.9 L104,160.5 L108,157.1 L112,156.4 L116,158.0 L120,158.9 L124,158.0 L128,157.1 L132,157.4 L136,156.8 L140,152.7 L144,146.6 L148,142.9 L152,143.9 L156,147.3 L160,149.7 L164,150.8 L168,152.9 L172,156.0 L176,157.3 L180,155.5 L184,153.5 L188,154.9 L192,159.4 L196,163.0 L200,163.1 L204,161.1 L208,159.4 L212,157.6 L216,153.7 L220,148.3 L224,145.2 L228,146.6 L232,150.2 L236,151.7 L240,150.4 L244,149.1 L248,149.7 L252,150.8 L256,150.7 L260,150.8 L264,153.9 L268,159.9 L272,164.6 L276,164.7 L280,161.6 L284,158.8 L288,157.5 L292,155.8 L296,152.8 L300,150.8 L304,151.9 L308,154.2 L312,153.8 L316,149.8 L320,145.6 L324,144.6 L328,146.3 L332,148.2 L336,149.8 L340,153.1 L344,158.4 L348,162.4 L352,162.1 L356,158.7 L360,156.3 L364,157.1 L368,158.7 L372,158.6 L376,157.4 L380,157.2 L384,157.4 L388,155.2 L392,149.7 L396,144.2 L400,142.9 L404,145.6 L408,148.7 L412,150.3 L416,151.7 L420,154.5 L424,157.0 L428,156.7 L432,154.3 L436,153.7 L440,157.0 L444,161.6 L448,163.5 L452,162.2 L456,160.2 L460,158.7 L464,156.0 L468,151.0 L472,146.2 L476,145.4 L480,148.4 L484,151.4 L488,151.3 L492,149.6 L496,149.2 L500,150.4" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round" opacity=".9"/></g></g>
+                            <path class="pv-dash" d="M126 100 H148" stroke="#22d3ee" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">EEG Signal Analysis</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">Volunteer research: analyzed gigabytes of EEG, physiological and sensor data from 32 participants with statistical modeling and visualization.</p>
+                        <div class="flex flex-wrap gap-2"><span class="chip">Data Analysis</span><span class="chip">Visualization</span><span class="chip">Research</span></div>
+                    </div>
+                </article>
+
+                <a href="https://github.com/Ajaytherala" target="_blank" rel="noopener" class="glass-card spot rounded-2xl group reveal flex flex-col items-center justify-center text-center p-10 min-h-[260px]">
+                    <span class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/30 group-hover:scale-110 transition-transform"><i class="fab fa-github text-3xl text-white"></i></span>
+                    <span class="text-xl font-bold text-white mb-1">More on GitHub</span>
+                    <span class="text-gray-400 text-sm">github.com/Ajaytherala <i class="fas fa-arrow-up-right-from-square text-xs ml-1"></i></span>
                 </a>
-                
-                <a href="https://ieeexplore.ieee.org/document/9722691" target="_blank" class="block glass-card p-6 rounded-xl hover:border-indigo-500 transition-all group scroll-reveal">
-                    <div class="flex justify-between items-center">
-                        <h3 class="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors text-left">NetMD - Network Traffic Analysis and Malware Detection</h3>
-                        <i class="fas fa-external-link-alt text-gray-500 group-hover:text-white"></i>
+            </div>
+        </section>
+
+        <!-- ============ SKILLS ============ -->
+        <section id="skills" class="section">
+            <div class="reveal mb-12">
+                <p class="eyebrow mb-3">03 / Skills</p>
+                <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">What I work with</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div class="glass-card spot rounded-2xl p-7 reveal">
+                    <div class="flex items-center gap-3 mb-5"><span class="w-11 h-11 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-300 text-lg"><i class="fas fa-robot"></i></span><h3 class="text-xl font-semibold text-white">Generative &amp; Agentic AI</h3></div>
+                    <div class="flex flex-wrap gap-2"><span class="chip">MCP servers</span><span class="chip">RAG pipelines</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">CrewAI</span><span class="chip">AutoGen</span><span class="chip">AWS Bedrock</span><span class="chip">Prompt engineering</span><span class="chip">LLM guardrails</span><span class="chip">Vector databases</span></div>
+                </div>
+                <div class="glass-card spot rounded-2xl p-7 reveal">
+                    <div class="flex items-center gap-3 mb-5"><span class="w-11 h-11 rounded-xl bg-purple-500/15 flex items-center justify-center text-purple-300 text-lg"><i class="fas fa-brain"></i></span><h3 class="text-xl font-semibold text-white">Machine Learning &amp; NLP</h3></div>
+                    <div class="flex flex-wrap gap-2"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">Pandas</span><span class="chip">NER</span><span class="chip">XGBoost</span><span class="chip">Multimodal LLM evaluation</span></div>
+                </div>
+                <div class="glass-card spot rounded-2xl p-7 reveal">
+                    <div class="flex items-center gap-3 mb-5"><span class="w-11 h-11 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-300 text-lg"><i class="fab fa-aws"></i></span><h3 class="text-xl font-semibold text-white">Cloud &amp; Infrastructure</h3></div>
+                    <div class="flex flex-wrap gap-2"><span class="chip">AWS Lambda</span><span class="chip">S3</span><span class="chip">SageMaker</span><span class="chip">SQS</span><span class="chip">DynamoDB</span><span class="chip">Terraform</span><span class="chip">Docker</span><span class="chip">Jenkins CI/CD</span><span class="chip">Datadog</span></div>
+                </div>
+                <div class="glass-card spot rounded-2xl p-7 reveal">
+                    <div class="flex items-center gap-3 mb-5"><span class="w-11 h-11 rounded-xl bg-pink-500/15 flex items-center justify-center text-pink-300 text-lg"><i class="fas fa-database"></i></span><h3 class="text-xl font-semibold text-white">Data &amp; Backend</h3></div>
+                    <div class="flex flex-wrap gap-2"><span class="chip">Python</span><span class="chip">PySpark</span><span class="chip">Spark SQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">OpenSearch</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Ruby on Rails</span><span class="chip">Streamlit</span></div>
+                </div>
+            </div>
+            <div class="marquee reveal" aria-hidden="true">
+                <div class="marquee-track" id="marquee-track">
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fab fa-python text-2xl text-indigo-300"></i>Python</span>
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fab fa-aws text-2xl text-indigo-300"></i>AWS</span>
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fas fa-plug text-2xl text-indigo-300"></i>MCP</span>
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fas fa-diagram-project text-2xl text-indigo-300"></i>LangGraph</span>
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fab fa-docker text-2xl text-indigo-300"></i>Docker</span>
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fas fa-cubes text-2xl text-indigo-300"></i>Terraform</span>
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fas fa-fire text-2xl text-indigo-300"></i>PyTorch</span>
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fas fa-bolt text-2xl text-indigo-300"></i>PySpark</span>
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fas fa-database text-2xl text-indigo-300"></i>PostgreSQL</span>
+                    <span class="glass-card rounded-xl px-5 py-3 flex items-center gap-3 text-gray-300"><i class="fab fa-git-alt text-2xl text-indigo-300"></i>Git</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ RESEARCH & EDUCATION ============ -->
+        <section id="research" class="section">
+            <div class="reveal mb-12">
+                <p class="eyebrow mb-3">04 / Research &amp; Education</p>
+                <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Published research</h2>
+            </div>
+            <div class="grid xl:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-sm uppercase tracking-widest text-gray-400 font-semibold mb-5"><i class="fas fa-scroll mr-2 text-indigo-400"></i>IEEE publications</h3>
+                    <div class="space-y-4">
+                        <a href="https://ieeexplore.ieee.org/document/10677899" target="_blank" rel="noopener" class="block glass-card spot rounded-2xl p-6 group reveal">
+                            <div class="flex justify-between gap-4 items-start">
+                                <div>
+                                    <span class="chip mb-3">CVPRW 2024</span>
+                                    <h4 class="text-lg font-semibold text-white group-hover:text-indigo-300 transition-colors">Evaluating Multimodal Large Language Models</h4>
+                                    <p class="text-gray-400 text-sm mt-1">IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops</p>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-gray-500 group-hover:text-white mt-1"></i>
+                            </div>
+                        </a>
+                        <a href="https://ieeexplore.ieee.org/document/9722691" target="_blank" rel="noopener" class="block glass-card spot rounded-2xl p-6 group reveal">
+                            <div class="flex justify-between gap-4 items-start">
+                                <div>
+                                    <span class="chip mb-3">ICAIIC 2022</span>
+                                    <h4 class="text-lg font-semibold text-white group-hover:text-indigo-300 transition-colors">NetMD: Network Traffic Analysis and Malware Detection</h4>
+                                    <p class="text-gray-400 text-sm mt-1">International Conference on Artificial Intelligence in Information and Communication</p>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-gray-500 group-hover:text-white mt-1"></i>
+                            </div>
+                        </a>
+                        <div class="glass-card rounded-2xl p-5 flex items-center gap-4 reveal">
+                            <span class="w-11 h-11 shrink-0 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-300"><i class="fas fa-trophy"></i></span>
+                            <p class="text-gray-300"><span class="text-white font-semibold">Top-5 global rank</span> in the NetML-2020 challenge</p>
+                        </div>
                     </div>
-                     <p class="text-gray-400 text-sm mt-2 text-left">2022 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)</p>
-                </a>
+                </div>
+                <div>
+                    <h3 class="text-sm uppercase tracking-widest text-gray-400 font-semibold mb-5"><i class="fas fa-graduation-cap mr-2 text-indigo-400"></i>Education</h3>
+                    <div class="space-y-4">
+                        <div class="glass-card spot rounded-2xl p-6 reveal">
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-2 mb-2">
+                                <h4 class="text-lg font-semibold text-white">MS in Computer Science</h4>
+                                <span class="font-mono text-xs text-indigo-300 bg-indigo-500/10 px-3 py-1 rounded-full self-start whitespace-nowrap">Aug 2023 – May 2025</span>
+                            </div>
+                            <p class="text-gray-300">Arizona State University, Tempe, AZ</p>
+                            <p class="font-mono text-sm text-gray-400 mt-1">GPA 3.93 / 4.0</p>
+                            <p class="text-gray-400 text-sm mt-3">Coursework: Topics in NLP, Data Mining, Data Visualization, Statistical ML, Data Processing at Scale, Knowledge Representation &amp; Reasoning</p>
+                        </div>
+                        <div class="glass-card spot rounded-2xl p-6 reveal">
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-2 mb-2">
+                                <h4 class="text-lg font-semibold text-white">B.Tech in Information Technology</h4>
+                                <span class="font-mono text-xs text-indigo-300 bg-indigo-500/10 px-3 py-1 rounded-full self-start whitespace-nowrap">Aug 2017 – Jul 2021</span>
+                            </div>
+                            <p class="text-gray-300">Jawaharlal Nehru Technological University, Hyderabad, India</p>
+                            <p class="font-mono text-sm text-gray-400 mt-1">GPA 9.21 / 10.0</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section id="contact" class="min-h-[70vh] flex flex-col justify-center px-8 lg:px-20 bg-black/30 section-gradient-purple">
-            <div class="mesh-background"></div>
-            <p class="text-indigo-400 font-mono mb-4 text-center">What's Next?</p>
-            <h2 class="text-4xl md:text-6xl font-bold text-white mb-8 text-center">Get In Touch</h2>
-            <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto text-center">
-                I'm passionate about building production-grade AI systems and always open to discussing new opportunities in AI/ML Engineering, Generative AI, and Agentic AI. Let's connect!
-            </p>
-            <div class="flex justify-center items-center gap-8">
-                <a href="mailto:atherala@asu.edu" class="px-8 py-4 border border-indigo-500 text-indigo-400 font-mono rounded hover:bg-indigo-500/10 transition-all magnetic">
-                    Say Hello
-                </a>
+        <!-- ============ CONTACT ============ -->
+        <section id="contact" class="section pb-10">
+            <div class="gradient-border reveal max-w-5xl mx-auto">
+                <div class="relative overflow-hidden bg-[#0d1120] px-6 py-14 sm:px-14 sm:py-16 text-center">
+                    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[30rem] h-[30rem] bg-indigo-600 rounded-full blur-[140px] opacity-25 pointer-events-none"></div>
+                    <p class="eyebrow mb-4 relative">05 / What's next?</p>
+                    <h2 class="relative text-4xl sm:text-6xl font-bold text-white tracking-tight mb-6">Let's build something <span class="text-gradient">that ships.</span></h2>
+                    <p class="relative text-lg text-gray-400 max-w-2xl mx-auto mb-10">Hiring for Generative AI, agentic systems or MCP work? Or want to compare notes on getting LLMs into production safely? My inbox is open.</p>
+                    <div class="relative flex flex-wrap justify-center gap-3 mb-8">
+                        <a href="mailto:ajaytherala.07@gmail.com" class="px-7 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-lg shadow-lg shadow-indigo-500/30 magnetic"><i class="fas fa-envelope mr-2"></i>Say hello</a>
+                        <a href="https://linkedin.com/in/ajay-therala7/" target="_blank" rel="noopener" class="px-7 py-3.5 border border-white/20 text-white font-bold rounded-lg hover:bg-white/5 transition-colors magnetic"><i class="fab fa-linkedin mr-2"></i>LinkedIn</a>
+                        <a href="https://github.com/Ajaytherala" target="_blank" rel="noopener" class="px-7 py-3.5 border border-white/20 text-white font-bold rounded-lg hover:bg-white/5 transition-colors magnetic"><i class="fab fa-github mr-2"></i>GitHub</a>
+                    </div>
+                    <button id="copy-email" type="button" class="relative inline-flex items-center gap-2 font-mono text-sm text-gray-400 hover:text-white transition-colors">
+                        ajaytherala.07@gmail.com <i class="far fa-copy"></i>
+                    </button>
+                    <span id="copy-status" class="sr-only" aria-live="polite"></span>
+                </div>
             </div>
-            
-            <footer class="mt-20 text-center text-gray-600 text-sm font-mono">
-                <p>Designed & Built by Ajay Therala</p>
-            </footer>
+            <footer class="mt-16 text-center text-gray-600 text-sm font-mono">Designed &amp; built by Ajay Therala</footer>
         </section>
-
     </main>
 
     <script>
-        // ============================================
-        // LOADING SCREEN
-        // ============================================
-        window.addEventListener('load', () => {
-            const loadingScreen = document.querySelector('.loading-screen');
-            setTimeout(() => {
-                loadingScreen.classList.add('hidden');
-            }, 1500);
-        });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-        // ============================================
-        // CUSTOM CURSOR
-        // ============================================
-        const cursor = document.querySelector('.custom-cursor');
-        const cursorDot = document.querySelector('.custom-cursor-dot');
-        
-        let mouseX = 0, mouseY = 0;
-        let cursorX = 0, cursorY = 0;
-        let dotX = 0, dotY = 0;
+        // ---------- Loader ----------
+        const loadingScreen = document.querySelector('.loading-screen');
+        const hideLoader = () => loadingScreen.classList.add('hidden');
+        if (reduceMotion) hideLoader();
+        window.addEventListener('load', () => setTimeout(hideLoader, 250));
+        setTimeout(hideLoader, 2500);
 
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-
-        function animateCursor() {
-            // Smooth following effect
-            cursorX += (mouseX - cursorX) * 0.1;
-            cursorY += (mouseY - cursorY) * 0.1;
-            dotX += (mouseX - dotX) * 0.15;
-            dotY += (mouseY - dotY) * 0.15;
-
-            cursor.style.left = cursorX + 'px';
-            cursor.style.top = cursorY + 'px';
-            cursorDot.style.left = dotX + 'px';
-            cursorDot.style.top = dotY + 'px';
-
-            requestAnimationFrame(animateCursor);
-        }
-        animateCursor();
-
-        // Cursor hover effects
-        const hoverElements = document.querySelectorAll('a, button, .glass-card, .fab-button, .fab-action');
-        hoverElements.forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-        });
-
-        // Hide cursor on mobile
-        if (window.innerWidth <= 768) {
-            cursor.style.display = 'none';
-            cursorDot.style.display = 'none';
+        // ---------- Custom cursor ----------
+        if (finePointer && !reduceMotion) {
+            document.documentElement.classList.add('fancy-cursor');
+            const cursor = document.querySelector('.custom-cursor');
+            const dot = document.querySelector('.custom-cursor-dot');
+            let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+            addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+            (function loop() {
+                cx += (mx - cx) * 0.15; cy += (my - cy) * 0.15;
+                cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px';
+                requestAnimationFrame(loop);
+            })();
+            document.addEventListener('pointerover', e => cursor.classList.toggle('hover', !!e.target.closest('a, button, .glass-card')));
         }
 
-        // ============================================
-        // PARTICLE BACKGROUND
-        // ============================================
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const particles = [];
-        const particleCount = 80;
-        let mouseParticleX = 0;
-        let mouseParticleY = 0;
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.size = Math.random() * 2 + 1;
-                this.opacity = Math.random() * 0.5 + 0.2;
-            }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                // Mouse interaction
-                const dx = mouseParticleX - this.x;
-                const dy = mouseParticleY - this.y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-                if (distance < 150) {
-                    const force = (150 - distance) / 150;
-                    this.x -= dx * force * 0.03;
-                    this.y -= dy * force * 0.03;
+        // ---------- Particles ----------
+        if (!reduceMotion) {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            const size = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+            size(); addEventListener('resize', size);
+            const count = innerWidth < 768 ? 35 : 75;
+            let px = -999, py = -999;
+            addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; });
+            const ps = Array.from({ length: count }, () => ({
+                x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+                vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45,
+                r: Math.random() * 2 + .8, o: Math.random() * .5 + .2
+            }));
+            (function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of ps) {
+                    p.x += p.vx; p.y += p.vy;
+                    const dx = px - p.x, dy = py - p.y, d = Math.hypot(dx, dy);
+                    if (d < 140) { const f = (140 - d) / 140; p.x -= dx * f * .03; p.y -= dy * f * .03; }
+                    if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+                    if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(129,140,248,${p.o})`; ctx.fill();
                 }
-
-                // Wrap around edges
-                if (this.x < 0) this.x = canvas.width;
-                if (this.x > canvas.width) this.x = 0;
-                if (this.y < 0) this.y = canvas.height;
-                if (this.y > canvas.height) this.y = 0;
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`;
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new Particle());
-        }
-
-        document.addEventListener('mousemove', (e) => {
-            mouseParticleX = e.clientX;
-            mouseParticleY = e.clientY;
-        });
-
-        function connectParticles() {
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < 120) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(99, 102, 241, ${0.1 * (1 - distance / 120)})`;
-                        ctx.lineWidth = 1;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
+                for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+                    const d = Math.hypot(ps[i].x - ps[j].x, ps[i].y - ps[j].y);
+                    if (d < 120) {
+                        ctx.beginPath(); ctx.strokeStyle = `rgba(99,102,241,${.12 * (1 - d / 120)})`;
+                        ctx.moveTo(ps[i].x, ps[i].y); ctx.lineTo(ps[j].x, ps[j].y); ctx.stroke();
                     }
                 }
-            }
+                requestAnimationFrame(draw);
+            })();
         }
 
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(particle => {
-                particle.update();
-                particle.draw();
-            });
-            connectParticles();
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+        // ---------- Orbit node placement ----------
+        document.querySelectorAll('.node').forEach(n => {
+            const a = (+n.dataset.angle) * Math.PI / 180;
+            n.style.left = (50 + 50 * Math.cos(a)) + '%';
+            n.style.top = (50 + 50 * Math.sin(a)) + '%';
         });
 
-        // ============================================
-        // FLOATING ACTION BUTTON
-        // ============================================
-        const fabMenu = document.querySelector('.fab-menu');
-        const fabButton = fabMenu?.querySelector('.fab-button');
-        
-        if (fabButton) {
-            fabButton.addEventListener('click', () => {
-                fabMenu.classList.toggle('open');
-            });
+        // ---------- Marquee: duplicate items for a seamless loop ----------
+        const track = document.getElementById('marquee-track');
+        track.innerHTML += track.innerHTML;
 
-            // Close menu when clicking action
-            const fabActions = fabMenu.querySelectorAll('.fab-action');
-            fabActions.forEach(action => {
-                action.addEventListener('click', () => {
-                    fabMenu.classList.remove('open');
-                });
-            });
-        }
-
-        // ============================================
-        // SCROLL REVEAL ANIMATIONS
-        // ============================================
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
+        // ---------- Scroll progress ----------
+        const bar = document.querySelector('.scroll-progress');
+        const onScroll = () => {
+            const h = document.documentElement.scrollHeight - innerHeight;
+            bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
         };
+        addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
+        // ---------- Reveal ----------
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); }
+        }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // ---------- Counters ----------
+        const counters = new IntersectionObserver(entries => entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            counters.unobserve(e.target);
+            if (reduceMotion) return;
+            const el = e.target, target = +el.dataset.target, suffix = el.dataset.suffix || '';
+            const t0 = performance.now(), dur = 1600;
+            (function tick(t) {
+                const k = Math.min(1, Math.max(0, (t - t0) / dur)), eased = 1 - Math.pow(1 - k, 3);
+                el.textContent = Math.round(target * eased).toLocaleString() + (k === 1 ? suffix : '');
+                if (k < 1) requestAnimationFrame(tick);
+            })(t0);
+        }), { threshold: .5 });
+        document.querySelectorAll('.stat-number').forEach(el => counters.observe(el));
+
+        // ---------- Experience tabs ----------
+        const tabs = [...document.querySelectorAll('[role="tab"]')];
+        const select = (tab, focus) => {
+            tabs.forEach(t => {
+                const on = t === tab;
+                t.setAttribute('aria-selected', on);
+                t.tabIndex = on ? 0 : -1;
+                document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
             });
-        }, observerOptions);
-
-        document.querySelectorAll('.scroll-reveal').forEach(el => {
-            observer.observe(el);
+            if (focus) tab.focus();
+            const list = tab.parentElement;
+            if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tab.offsetLeft - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
+        };
+        tabs.forEach((t, i) => {
+            t.addEventListener('click', () => select(t));
+            t.addEventListener('keydown', e => {
+                const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+                if (e.key in keys) { e.preventDefault(); select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true); }
+                if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+                if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+            });
         });
+        tabs.forEach(t => { if (t.getAttribute('aria-selected') !== 'true') document.getElementById(t.getAttribute('aria-controls')).hidden = true; });
 
-        // ============================================
-        // ANIMATED STATS COUNTER
-        // ============================================
-        const statNumbers = document.querySelectorAll('.stat-number');
-        let hasAnimated = false;
-
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !hasAnimated) {
-                    hasAnimated = true;
-                    statNumbers.forEach(stat => {
-                        const target = parseInt(stat.getAttribute('data-target'));
-                        const duration = 2000;
-                        const increment = target / (duration / 16);
-                        let current = 0;
-
-                        const updateCounter = () => {
-                            current += increment;
-                            if (current < target) {
-                                stat.textContent = Math.floor(current).toLocaleString();
-                                requestAnimationFrame(updateCounter);
-                            } else {
-                                stat.textContent = target.toLocaleString();
-                            }
-                        };
-                        updateCounter();
-                    });
-                }
+        // ---------- Spotlight, magnetic buttons, tilt ----------
+        if (finePointer) {
+            document.querySelectorAll('.spot').forEach(el => el.addEventListener('pointermove', e => {
+                const r = el.getBoundingClientRect();
+                el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+                el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+            }));
+        }
+        if (finePointer && !reduceMotion) {
+            document.querySelectorAll('.magnetic').forEach(b => {
+                b.addEventListener('pointermove', e => {
+                    const r = b.getBoundingClientRect();
+                    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .2}px, ${(e.clientY - r.top - r.height / 2) * .25}px)`;
+                });
+                b.addEventListener('pointerleave', () => b.style.transform = '');
             });
-        }, observerOptions);
-
-        statNumbers.forEach(stat => statsObserver.observe(stat));
-
-        // ============================================
-        // SKILL PROGRESS BARS
-        // ============================================
-        const skillBars = document.querySelectorAll('.skill-progress-bar');
-        
-        const skillsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const bar = entry.target;
-                    const width = bar.getAttribute('data-width');
-                    setTimeout(() => {
-                        bar.style.width = width + '%';
-                    }, 200);
-                    skillsObserver.unobserve(bar);
-                }
-            });
-        }, observerOptions);
-
-        skillBars.forEach(bar => skillsObserver.observe(bar));
-
-        // ============================================
-        // 3D TILT EFFECT ON PROJECT CARDS
-        // ============================================
-        if (typeof VanillaTilt !== 'undefined') {
-            VanillaTilt.init(document.querySelectorAll('.tilt-card'), {
-                max: 10,
-                speed: 400,
-                glare: true,
-                'max-glare': 0.2,
+            addEventListener('load', () => {
+                if (window.VanillaTilt) VanillaTilt.init(document.querySelectorAll('.tilt-card'), { max: 6, speed: 400, glare: true, 'max-glare': .12 });
             });
         }
 
-        // ============================================
-        // MAGNETIC BUTTON EFFECT
-        // ============================================
-        document.querySelectorAll('.magnetic').forEach(button => {
-            button.addEventListener('mousemove', (e) => {
-                const rect = button.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                button.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-            });
-
-            button.addEventListener('mouseleave', () => {
-                button.style.transform = 'translate(0, 0)';
-            });
-        });
-
-        // ============================================
-        // TYPING EFFECT
-        // ============================================
+        // ---------- Typing ----------
         const typingText = document.getElementById('typing-text');
-        const phrases = ["AI/ML Engineer", "AI Researcher", "Generative AI Specialist", "Agentic AI Developer"];
-        let phraseIndex = 0, letterIndex = 0, isDeleting = false;
-
-        function type() {
-            const currentPhrase = phrases[phraseIndex];
-            const displayed = currentPhrase.substring(0, letterIndex + (isDeleting ? -1 : 1));
-            typingText.innerHTML = displayed + '<span class="typing-cursor"></span>';
-            
-            letterIndex += isDeleting ? -1 : 1;
-
-            let speed = isDeleting ? 50 : 100;
-            if (!isDeleting && letterIndex === currentPhrase.length) {
-                speed = 2000;
-                isDeleting = true;
-            } else if (isDeleting && letterIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-            }
-            setTimeout(type, speed);
+        const phrases = ['Senior Software Engineer', 'Generative AI Engineer', 'MCP & Agentic AI', 'IEEE-published Researcher'];
+        if (!reduceMotion) {
+            let pi = 0, li = 0, del = false;
+            (function type() {
+                const ph = phrases[pi];
+                li += del ? -1 : 1;
+                typingText.textContent = ph.slice(0, li);
+                typingText.insertAdjacentHTML('beforeend', '<span class="typing-cursor"></span>');
+                let wait = del ? 45 : 90;
+                if (!del && li === ph.length) { wait = 2000; del = true; }
+                else if (del && li === 0) { del = false; pi = (pi + 1) % phrases.length; wait = 300; }
+                setTimeout(type, wait);
+            })();
         }
-        type();
 
-        // Mobile Menu Toggle
+        // ---------- Mobile menu ----------
         const btn = document.getElementById('mobile-menu-button');
         const menu = document.getElementById('mobile-menu');
         btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
+            const open = menu.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', String(open));
         });
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false');
+        }));
 
-        // Scroll Spy Active State
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-link');
+        // ---------- Scroll spy ----------
+        const links = [...document.querySelectorAll('.nav-link')];
+        const spy = new IntersectionObserver(entries => entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }), { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
 
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - sectionHeight / 3)) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href').includes(current)) {
-                    link.classList.add('active');
-                }
-            });
+        // ---------- Copy email ----------
+        document.getElementById('copy-email').addEventListener('click', async e => {
+            const b = e.currentTarget, status = document.getElementById('copy-status');
+            try {
+                await navigator.clipboard.writeText('ajaytherala.07@gmail.com');
+                b.innerHTML = 'Copied to clipboard <i class="fas fa-check text-emerald-400"></i>';
+                status.textContent = 'Email address copied';
+            } catch { location.href = 'mailto:ajaytherala.07@gmail.com'; }
+            setTimeout(() => { b.innerHTML = 'ajaytherala.07@gmail.com <i class="far fa-copy"></i>'; }, 2200);
         });
     </script>
 </body>
